@@ -16,7 +16,6 @@ way to build.
 
 ## What it can't do yet
 
-- **Two geniallys at once.** Each person has one cloud browser: opening a second genially takes it from the first.
 - **Hear anything.** Sound is placed and checked by the review, never heard: say so in the report.
 
 ## A build touches only the slides it names

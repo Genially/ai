@@ -3,7 +3,7 @@ name: genially-creator
 description: Creates a complete interactive genially (presentation, lesson, escape room, game, dossier…) from a topic or the user's own document and a style reference, with the Genially connector and editor, in a browser or the cloud. Plans it with the user, generates its pictures, videos, sound effects and voiceovers through the connector, writes a deck.js that builds the whole genially from them, runs it in the editor, reviews every slide and fixes it until it looks finished; uses the AI Builder only for the interactive pieces, the editor's library for ready-made ones, and windows and tooltips for secondary information. Use it when asked to "make me a genially / a presentation / an escape room about…", "with this style", "with interactive pieces" or "with sound", and to add slides, pieces or sound to a genially the user already has (also: "hazme un genially sobre…", "una presentación sobre…", "un escape room sobre…", "añade a mi genially…", "cambia este genially", "convierte este documento en un genially").
 ---
 
-# genially-creator (v0.26)
+# genially-creator (v0.27)
 
 Makes geniallys like a 22-slide history presentation with 5 AI Builder pieces and 8 audio clips, or an 11-slide escape
 room. The reference deck is the `deck.js` in [references/studio/examples/studio_tour/DECK.md](references/studio/examples/studio_tour/DECK.md),
@@ -204,7 +204,10 @@ them has cost runs errors that they explain.
    rebuild some slides: paste the new `deck.js` and `await gsDeck.run({ only: ['Name', …] })`; the assets stay.
    After a reload: wait for the runtime again, paste the deck again and give it the assets again.
 8. **Videos and audio**, already in the deck: `await gsVideo(sid, VID.river, [x, y, w])` puts a video of the
-   request on its slide (one side; the other follows its aspect ratio), from `window.__videos`.
+   request on its slide (one side; the other follows its aspect ratio), from `window.__videos`. A fourth
+   argument says how it plays, as the panel's "Playback options": a video behind a slide's content takes
+   `{ autoplay: true, loop: true, hideControls: true }` (autoplay turns the sound off: a browser starts no video
+   with sound by itself), and `gsVideoOptions(itemId, { … })` changes a video that is already there.
    Music and voiceovers go on a native button in the genially's style that plays and pauses them:
    `gsButton(sid, rect, '♪  Music', style, { sound: track.url, loop: true, volume: 25, playMode: 'playPause' })`
    (background music at about 20-30; the track comes from the editor's library, `gsLibrarySound`, or is a file of

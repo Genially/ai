@@ -4,7 +4,7 @@ The deck surface: every function a deck may call, as TypeScript declarations. Th
 the surface version.
 
 ```ts
-// The deck surface, version 7: everything a deck.js may call, for a model writing one and for the checker that
+// The deck surface, version 8: everything a deck.js may call, for a model writing one and for the checker that
 // validates it. The contract around it (shape of a deck, the log, what is forbidden, the rules that make a genially
 // look finished) comes with it.
 //
@@ -458,10 +458,28 @@ interface GsSoundOptions { name?: string; loop?: boolean; playMode?: 'playPause'
 /**
  * A video of the asset request (window.__videos), already generated, put on the slide as the video panel does (poster,
  * length; the user can regenerate it there). rect [x, y, width?, height?]: give one side and the other follows the
- * video's aspect ratio; neither, the panel's size. Returns the item's id. Throws `no video "<id>"` for one that isn't
- * ready.
+ * video's aspect ratio; neither, the panel's size. options: how it plays (see gsVideoOptions); a video behind the
+ * content of a slide takes { autoplay: true, loop: true, hideControls: true }. Returns the item's id. Throws
+ * `no video "<id>"` for one that isn't ready.
  */
-declare function gsVideo(slideId: string, videoId: string, rect: [x: number, y: number, width?: number, height?: number]): Promise<string>;
+declare function gsVideo(slideId: string, videoId: string, rect: [x: number, y: number, width?: number, height?: number], options?: GsVideoPlayback): Promise<string>;
+
+/**
+ * How a video plays in the view, as the video panel's "Playback options". Only the options given change.
+ * - autoplay: it starts by itself when its page is shown. Turning it on turns the sound off too, and off back on,
+ *   unless muted is given: a browser only starts a video by itself without sound.
+ * - loop: it starts again when it ends.
+ * - hideControls: no player bar over it.
+ * - startAt: the second it starts at, before the end of the video.
+ */
+type GsVideoPlayback = { autoplay?: boolean; loop?: boolean; muted?: boolean; hideControls?: boolean; startAt?: number };
+
+/**
+ * Changes how a video item plays: one gsVideo placed, or a video that was already in the genially (its item id).
+ * Returns how it plays after. Throws for an item that isn't a video, an option it doesn't know, or a startAt at or
+ * after the end of the video.
+ */
+declare function gsVideoOptions(itemId: string, options: GsVideoPlayback): Required<GsVideoPlayback>;
 
 // ---------- AI Builder pieces ----------
 
