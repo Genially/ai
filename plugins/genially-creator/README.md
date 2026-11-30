@@ -30,10 +30,20 @@ See the [Genially privacy policy](https://genially.com/privacy/).
 
 ## Install
 
-Claude Code:
+The plugin is listed as **Genially Studio**; its id is `genially-creator`, in the `genially` marketplace
+(`Genially/ai`). The steps for every app (the Claude desktop app, Cowork and chat, Claude Code in a terminal or in
+VS Code, Codex, ChatGPT) are in the [install guide](https://github.com/Genially/ai#install).
+
+Claude, in the chat, Cowork or the desktop app: open **Customize** > **Plugins**, select **Add** > **Add marketplace**,
+enter `Genially/ai` and install Genially Studio. Then connect Genially in the plugin's **Connectors** tab.
+
+Claude Code, in a terminal:
 
 ```bash
 claude plugin marketplace add Genially/ai
+```
+
+```bash
 claude plugin install genially-creator@genially
 ```
 
@@ -49,7 +59,11 @@ Codex:
 codex plugin marketplace add Genially/ai
 ```
 
-Then run `/plugins` in Codex, find Genially Studio and install it.
+```bash
+codex plugin add genially-creator@genially
+```
+
+Or run `/plugins` in Codex, find Genially Studio and install it.
 
 ## License
 
