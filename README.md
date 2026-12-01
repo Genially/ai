@@ -28,6 +28,7 @@ The plugin is listed as **Genially Studio**. Its id is `genially-creator`, and i
 | Claude Code in VS Code | [From Manage plugins](#claude-code-in-vs-code) |
 | Codex CLI and the Codex app (Codex in the ChatGPT desktop app) | [Two commands](#codex-cli-and-codex-app) |
 | ChatGPT in a workspace | [An admin imports the marketplace](#chatgpt-workspaces) |
+| Microsoft 365 Copilot Cowork | [Upload a ZIP](#microsoft-365-copilot-cowork) (not tested by Genially yet) |
 | Codex IDE extension | Not available: the extension doesn't support plugins. Use the Codex CLI or the Codex app. |
 | Any other app that supports MCP | [The connector alone](#the-connector-alone) |
 
@@ -82,6 +83,19 @@ In the Codex app (Codex in the ChatGPT desktop app), a marketplace you have adde
 ### ChatGPT workspaces
 
 A workspace admin imports the marketplace for everyone: **Admin** > **Plugins** > **Add** > **Import marketplace**, with `https://github.com/Genially/ai` in **Source**. Members then install Genially Studio from the **Plugins** tab, under the workspace's name. ChatGPT may mark it **Desktop only**, because it comes with a connector: it is then installed and used from the ChatGPT desktop app.
+
+### Microsoft 365 Copilot Cowork
+
+Copilot Cowork installs a plugin from a ZIP. Genially hasn't tested this one inside Cowork yet: the package passes Microsoft's validation, and that is all we can say for now.
+
+1. Download `genially-studio-<version>-copilot.zip` from the [latest release](https://github.com/Genially/ai/releases/latest).
+2. In Copilot Cowork, open **Plugins**, select **Add** > **Upload** and choose the ZIP.
+3. Select the plugin, select **Share**, choose **Only you** (or specific people) and select **Publish**.
+4. Turn it on in **Sources & Skills**. The first time Cowork uses Genially, select **Connect** and sign in with your Genially account.
+
+You need a Microsoft 365 Copilot license with access to Cowork, and an administrator of your organization may have to consent to the Genially connector first. For the whole organization, an administrator uploads the same ZIP in the Microsoft 365 admin center (**Manage apps** > **Upload custom app**) and chooses who gets it. Custom plugins don't work in Cowork on mobile. Microsoft's own steps are in [its page on plugins in Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins).
+
+The ZIP is the manifest and icons of [copilot/genially-creator](copilot/genially-creator) plus the plugin's `skills/` folder.
 
 ### The connector alone
 
