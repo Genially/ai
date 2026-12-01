@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "version": "0.51.2",
+  "id": "cdb2d6be-7d9a-55d9-a275-a191ac876c6d",
+  "developer": {
+    "name": "Genially",
+    "websiteUrl": "https://genially.com",
+    "privacyUrl": "https://genially.com/privacy/",
+    "termsOfUseUrl": "https://genially.com/terms/"
+  },
+  "name": {
+    "short": "Genially Studio",
+    "full": "Genially Studio"
+  },
+  "description": {
+    "short": "Builds complete, interactive geniallys from a topic and a style.",
+    "full": "Builds complete, interactive geniallys inside the Genially editor from a topic and a style: slides, AI Builder pieces, windows, AI images and videos, voiceovers and sound effects."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#020F33",
+  "agentSkills": [
+    {
+      "folder": "./skills/genially-creator"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "genially",
+      "displayName": "Genially",
+      "description": "Creates geniallys, generates and uploads their assets and builds them in the Genially editor.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://mcp.genially.com/mcp"
+        }
+      }
+    }
+  ]
+}

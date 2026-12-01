@@ -1,7 +1,10 @@
-# Publishes genially-creator as a GitHub release every time main changes it: a ZIP of plugins/genially-creator with
-# its files at the root, which is what is uploaded by hand to OpenAI's plugin dashboard. A new version makes the
-# release genially-creator-v<version>; a change that keeps the version replaces that release's ZIP, so a release
-# always holds what main has.
+# Publishes genially-creator as a GitHub release every time main changes it, with two ZIPs:
+#   genially-studio-<version>-openai.zip   plugins/genially-creator with its files at the root, which is what is
+#                                          uploaded by hand to OpenAI's plugin dashboard.
+#   genially-studio-<version>-copilot.zip  the Microsoft 365 app package for Copilot Cowork: the manifest and icons
+#                                          of copilot/genially-creator plus the plugin's skills/, all at the root.
+# A new version makes the release genially-creator-v<version>; a change that keeps the version replaces that
+# release's ZIPs, so a release always holds what main has.
 name: release
 
 on:
@@ -10,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'plugins/genially-creator/**'
+      - 'copilot/genially-creator/**'
       - '.github/workflows/release.yml'
 
 permissions:
@@ -41,18 +45,46 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "zip=$zip" >> "$GITHUB_OUTPUT"
 
+      - name: Zip the Copilot Cowork package
+        id: copilot
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          set -euo pipefail
+          overlay=copilot/genially-creator
+          manifest_version=$(jq -er '.version' "$overlay/manifest.json")
+          if [ "$manifest_version" != "$VERSION" ]; then
+            echo "::error::$overlay/manifest.json is $manifest_version and the plugin is $VERSION"
+            exit 1
+          fi
+          app="$RUNNER_TEMP/copilot-app"
+          mkdir -p "$app"
+          cp "$overlay"/* "$app/"
+          cp -R plugins/genially-creator/skills "$app/skills"
+          jq -er '.agentSkills[].folder' "$app/manifest.json" | while read -r folder; do
+            if [ ! -f "$app/$folder/SKILL.md" ]; then
+              echo "::error::manifest.json names $folder, which has no SKILL.md"
+              exit 1
+            fi
+          done
+          zip="$RUNNER_TEMP/genially-studio-$VERSION-copilot.zip"
+          (cd "$app" && zip -q -r -X "$zip" . -x '*.DS_Store')
+          unzip -l "$zip"
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.package.outputs.version }}
           ZIP: ${{ steps.package.outputs.zip }}
+          COPILOT_ZIP: ${{ steps.copilot.outputs.zip }}
         run: |
           set -euo pipefail
           tag="genially-creator-v$VERSION"
           if gh release view "$tag" > /dev/null 2>&1; then
-            gh release upload "$tag" "$ZIP" --clobber
-            echo "Release $tag was there: its ZIP now holds ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"
+            gh release upload "$tag" "$ZIP" "$COPILOT_ZIP" --clobber
+            echo "Release $tag was there: its ZIPs now hold ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"
           else
-            gh release create "$tag" "$ZIP" --target "$GITHUB_SHA" --title "genially-creator $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" "$ZIP" "$COPILOT_ZIP" --target "$GITHUB_SHA" --title "genially-creator $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
             echo "Release $tag created from ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"
           fi
