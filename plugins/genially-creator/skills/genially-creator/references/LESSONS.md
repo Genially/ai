@@ -204,6 +204,20 @@ Seen on 2 Nov 2026 (Claude × Genially Studio, local editor and view):
   least 360 wide, or fewer words, and look at it in the preview.
 - **Wheel**: segments keep the library's photos unless each one's `segmentImage` is set (`''` for none).
 
+Seen on 3 Dec 2026 (production editor):
+
+- **Find the pair** (`findThePair`, `@genially/find-the-pair`): it does not pair a picture with a text-only card. In
+  variant 1 ("Emparejar diferentes") each item is `image` and `imagePair`, two pictures; with `imagePair` left empty
+  only the cards with a picture appear. Give every item both pictures; for a picture and a word, give the word as a
+  picture of its own (an SVG uploaded with the request).
+- **A component's variants are in the panel's order**, which `options.variant` picks by position, and that order is
+  the editor's to change: on 1 Dec 2026 the timer's first variant went from "minimal" to "estándar". Take the
+  position from `WIDGETS.md` (it names each variant), never from an older deck.
+- **Several components were replaced by new ones** on 1 Dec 2026, with other fields: `list`, `grid`, `cardCarousel`,
+  `slidingCarousel` and `wordSorter` (its words are `categories[].words[].text` now). The blocks, the mockups, the
+  typewriter and the gradient text left the panel (`block` and `prototype` are new), and the cloud speech bubble is
+  `dialog` with `{ variant: 1 }`. A config written for the old ones throws with the fields the new one has.
+
 ## Windows and tooltips
 
 - Tooltip: `gsTooltip(ids, title, text, { bg, ink, accent, titleFont, bodyFont, titleSize, textSize })`. It is added
