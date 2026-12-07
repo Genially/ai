@@ -366,10 +366,10 @@ type GsWidgetAction = { goTo: string | 'nextPage' | 'previousPage' | 'firstPage'
  * proportions and fits inside the rect: give a width and leave the height out (an animated text given 560 × 120
  * came out 193 wide), then check that its height doesn't run off the canvas. WIDGETS.md lists the keys by category,
  * and its section of each key (## wheel) gives that component's fields: config takes those paths, a list as an array of items
- * ({ articles: [{ title, description }] }), an image as the id of a picture of the asset request (window.__imgs) or a
+ * ({ items: [{ title, description }] }), an image as the id of a picture of the asset request (window.__imgs) or a
  * URL kept in Genially, a font as its name, an action as a GsWidgetAction (its sound: an audio of the request, a voiceover too),
- * values in the type the default has ("32", not 32). Fields left out keep the component's own, actions included
- * (the roulette's segments play a sound) and pictures too (the holographic card keeps a banana emoji as its icon and a
+ * values in the type the default has ("32", not 32). Fields left out keep the component's own, actions included,
+ * and pictures too (the holographic card keeps a banana emoji as its icon and a
  * violet overlay over its background): fill every image field the slide shows. The ones listed as "no config" (the
  * dice, the coin…) only go in as they come. A field it hasn't got throws, and nothing is left.
  */

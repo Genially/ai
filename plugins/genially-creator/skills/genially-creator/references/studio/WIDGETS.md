@@ -2,62 +2,70 @@
 
 Generated, do not edit. Every component of the editor's Components panel, by category, then the config fields of each one under its key. Read only the sections of the components you use.
 
-A component keeps the proportions of its default content, and what doesn't fit is cut inside it with no error: more list items, sections, players or cards than the default, a longer text or a bigger keypad came out clipped (seen in list, accordion, extendablePanels, wordSorter, letterBoard, calculator, scoreboard, calendar, rating, bubbleMap, grid, gradient, rotaryBanner). Give it about as much content as its default, or room for more, and look at every one in the preview's screenshot.
+A component with several variants lists them in the panel's order, which options.variant picks by position (0 is the first).
 
-- compositions: list (Interactive Section List), grid (Concept Cards), extendablePanels (Elastic Responsive Accordion Cards), retroBlock (Aesthetic Card Composer), minimalBlock (Aesthetic Card Composer), darkBlock (Aesthetic Card Composer), multipageBlock (Blog Slider), rotaryBanner (Infinite Marquee & Slider), dynamicTimeline (Horizontal Narrative Timeline), gradientBackground (Abstract Background Generator), holographicCard (Holographic Card), cardCarousel (Interactive Product Cards), accordion (Modern Accordion with Dividers), loupeGallery (Interactive Portfolio Grid), parallaxGrid (Interactive Destination Grid), folders (Filing Cabinet), progressBoard (Progress Tracker & Modules)
-- galleries: carousels, mosaics, comparisons, slidingCarousel (Interactive Asymmetric Carousel), roundCarousel (3D Round Carousel), mask (Image Mask Tool), unpixelator (Image Depixelator), mobileMockup (Automatic Image Viewer), computerMockup (Automatic Image Viewer), imageTrail (Hidden Image Explosion & Custom Cursor)
-- activities: findThePair, puzzle (Image Jigsaw Puzzle Widget), wordSearch (Word Search Puzzle), wordSorter (Word Classifier), mathOperations (Math Challenge Widget), hangmanGame (Hangman Game Widget), letterBoard (Hangman Game), wordle (Customizable wordle), wordWheel (Customizable Alphabet Game), revealAnswers (Flashcards), matchConcepts (Match concepts), arrangeInOrder (Arrange in order), spotTheDifference (Spot the Differences with Timer), simonSays (Simon Says Game Widget), secretCode (Access Code Input), swipeAndScore (Swipe and hit), locateInImage (Locate in image)
-- timeAndNavigation: timer, stopwatch, countdownToDate (no config), progressBar, navigationMenu
+A component keeps the proportions of its default content, and what doesn't fit is cut inside it with no error: more list items, sections, players or cards than the default, a longer text or a bigger keypad came out clipped (seen in accordion, extendablePanels, letterBoard, calculator, scoreboard, calendar, rating, bubbleMap, rotaryBanner). Give it about as much content as its default, or room for more, and look at every one in the preview's screenshot.
+
+- compositions: list (List), grid (Grid cards), extendablePanels (Elastic Responsive Accordion Cards), rotaryBanner (Infinite Marquee & Slider), block (Layout block), dynamicTimeline (Horizontal Narrative Timeline), holographicCard (Holographic Card), cardCarousel (Card carousel), accordion (Modern Accordion with Dividers), loupeGallery (Interactive Portfolio Grid), parallaxGrid (Interactive Destination Grid), folders (Filing Cabinet), progressBoard (Progress Tracker & Modules)
+- galleries: carousels, mosaics, comparisons, slidingCarousel (Infinite gallery), roundCarousel (3D Round Carousel), mask (Image Mask Tool), unpixelator (Image Depixelator), prototype (Prototype), imageTrail (Hidden Image Explosion & Custom Cursor)
+- activities: findThePair, puzzle (Image Jigsaw Puzzle Widget), wordSearch (Word Search Puzzle), wordSorter (Word classifier), mathOperations (Math Challenge Widget), hangmanGame (Hangman Game Widget), letterBoard (Hangman Game), wordle (Customizable wordle), wordWheel (Customizable Alphabet Game), revealAnswers (Flashcards), matchConcepts (Match concepts), arrangeInOrder (Arrange in order), spotTheDifference (Spot the Differences with Timer), simonSays (Simon Says Game Widget), secretCode (Access Code Input), swipeAndScore (Swipe and hit), locateInImage (Locate in image)
+- timeAndNavigation: timer, stopwatch, countdownToDate (no config), navigationMenu, progressBar, index (Smart Index)
 - tools: calculator (Advanced Calculator), qrGenerator (QR Code Generator), scoreboard (Score Counter Widget), calendar (Interactive Monthly Calendar), rating (Rating), noteWall (Interactive Sticky Notes Board), postIt (Interactive Sticky Note)
-- textsWithEffect: typewriter (Text Reveal), roller (Pro Text Animations), circularShape (Custom Shaped Text), wavyShape (Custom Shaped Text), gradient (Animated Gradient Text), wordCloud (Interactive Word Cloud), dialog (Speech Bubble Generator), cloudDialog (Speech Bubble Generator)
-- games: dice (no config), coin (no config), randomize (no config), wheel (Interactive Roulette), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
+- textsWithEffect: roller (Pro Text Animations), circularShape (Custom Shaped Text), wavyShape (Custom Shaped Text), wordCloud (Interactive Word Cloud), dialog (Speech Bubble Generator)
+- games: dice (no config), coin (no config), randomize (no config), wheel (Spin wheel), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
 - chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Percentage Fill Widget), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram)
 
 ## list
 
-### Interactive Section List (@saruman/interactiveSectionList)
+### List (@designteam/editorialList)
 
-- sectionTitle: textInput (Title); default "Secciones del Proyecto"
-- articles: list (Section)
-- articles[].title: textInput (Title); default "Nombre de la Sección"
-- articles[].description: textArea (Description); default "Una breve descripción del contenido o los objetivos de esta sección específica."
-- articles[].image: image (Image)
-- articles[].action: action (Click action); optional
-- imagePosition: 'left' | 'right' (Image position); default "left"
-- highlightColor: colorInput (Highlight color); default "#F5F5F5"
-- highlightBarColor: colorInput (Highlight bar color); default "#121212"
-- mainTitleFont: fontFamily (Main title font); default "Unbounded"
-- mainTitleFontSize: textInput (Main title font size (px)); default "32"
-- mainTitleColor: colorInput (Main title color); default "#121212"
-- sectionTitleFont: fontFamily (Section titles font); default "Unbounded"
-- sectionTitleFontSize: textInput (Section titles font size (px)); default "22"
-- sectionTitleColor: colorInput (Section titles color); default "#121212"
-- sectionTitleHoverColor: colorInput (Section titles hover color); default "#000000"
-- descriptionFont: fontFamily (Descriptions font); default "DM Sans"
-- descriptionFontSize: textInput (Descriptions font size (px)); default "16"
-- descriptionColor: colorInput (Descriptions color); default "#404040"
-- descriptionHoverColor: colorInput (Descriptions hover color); default "#121212"
+- headerTitle: textInput (Header title); default "Six ideas to create better", up to 120 characters
+- headerSubtitle: textArea (Header subtitle); default "Essential creativity and design principles for any project."
+- items: list (List items); min 1, max 30
+- items[].title: textInput (Title); default "New item", up to 120 characters
+- items[].description: textArea (Description); default "Write the description here."
+- items[].image: image (Image (optional)); optional
+- backToTopText: textInput ("Back to top" button text); default "Back to top", up to 40 characters
+- titleFontFamily: fontFamily (Title font); default "Fraunces"
+- bodyFontFamily: fontFamily (Text font); default "Inter"
+- textSize: 'small' | 'medium' | 'large' (Text size); default "medium"
+- textColor: colorInput (Main text); default "#141414"
+- accentColor: colorInput (Accent); default "#C2502E"
+- backgroundColor: colorInput (Background); default "#FAFAF7"
+- markerType: 'dots' | 'numbers' | 'letters' | 'lines' | 'none' (Type); default "numbers"
+- imagePosition: 'right' | 'top' (Image position); default "right"
+- contentAlignment: 'left' | 'center' (Content alignment); default "left"
 
 ## grid
 
-### Concept Cards (@saruman/bentoBox)
+### Grid cards (@designteam/numberedCardGrid)
 
-- cards: list (Card)
-- cards[].cardNumber: textInput (Identifier); default "01"
-- cards[].cardTitle: textInput (Title); default "Concept Title"
-- cards[].cardDescription: textArea (Description); default "Short description of the concept."
-- cards[].glowStart: colorInput (Glow Color 1); default "#6C29FF"
-- cards[].glowEnd: colorInput (Glow Color 2); default "#F73C69"
-- cards[].action: action (Click Action); optional
-- titleFont: fontFamily (Title Font); default "Unbounded"
-- titleColor: colorInput (Title color); default "#ffffff"
-- identifierFont: fontFamily (Identifier Font); default "Unbounded"
-- bodyFont: fontFamily (Description Font); default "DM Sans"
-- bodyColor: colorInput (Description color); default "#d1d5db"
-- lightMode: 'dark' | 'light' (Display mode); default "dark"
-- bgStart: colorInput (Gradient Background Color 1); default "#111827", only when lightMode == "dark"
-- bgMiddle: colorInput (Gradient Background Color 2); default "#581c87", only when lightMode == "dark"
-- bgEnd: colorInput (Gradient Background Color 3); default "#000000", only when lightMode == "dark"
+- maxColumns: '1' | '2' | '3' | '4' (Maximum columns); default 4
+- cardGap: textInput (Space between cards (px)); default "24"
+- verticalAlign: 'top' | 'center' | 'bottom' (Vertical alignment); default "top"
+- horizontalAlign: 'left' | 'center' (Horizontal alignment); default "left"
+- cards: list (Cards); min 1, max 24
+- cards[].cardTitle: textInput (Title); default "", up to 40 characters
+- cards[].cardDescription: textArea (Description); default ""
+- cards[].gradientStartColor: colorInput (Gradient start colour); default "#FFD6E0"
+- cards[].gradientEndColor: colorInput (Gradient end colour); default "#FFE9D6"
+- cards[].cardImage: image (Image); optional
+- cards[].imagePosition: 'none' | 'top' | 'background' | 'icon' (Image position); default "none"
+- titleColor: colorInput (Title colour); default "#4B4B5E"
+- textColor: colorInput (Text colour); default "#4B4B5E"
+- numberingColor: colorInput (Numbering colour); default "#4B4B5E"
+- numberFontFamily: fontFamily (Number font); default "Outfit"
+- titleFontFamily: fontFamily (Title font); default "Poppins"
+- fontFamily: fontFamily (Description font); default "DM Sans"
+- numberSize: textInput (Number size (px)); default "88"
+- titleSize: textInput (Title size (px)); default "22"
+- descriptionSize: textInput (Description size (px)); default "15"
+- numberingStyle: 'padded' | 'plain' | 'roman' | 'letter' | 'none' (Numbering style); default "padded"
+- cornerRadius: textInput (Corner radius (px)); default "28"
+- borderWidth: textInput (Border width (px)); default "0"
+- borderColor: colorInput (Border colour); default "#E4E4EC"
+- shadowType: 'glow' | 'neutral' | 'none' (Shadow); default "glow"
+- hoverEffect: 'lift' | 'scale' | 'tilt' | 'shine' | 'none' (Hover effect); default "lift"
 
 ## extendablePanels
 
@@ -71,114 +79,6 @@ A component keeps the proportions of its default content, and what doesn't fit i
 - widgetHeight: textInput (Widget Height); default "400px"
 - titleFont: fontFamily (Title Font); default "Arial"
 - descFont: fontFamily (Description Font); default "Arial"
-
-## retroBlock
-
-### Aesthetic Card Composer (@saruman/cardComposition)
-
-- cardList: list (Composition); min 1, max 10
-- cardList[].title: textInput (Title); default "Título de la Tarjeta"
-- cardList[].body: textArea (Body Text); default "Descripción detallada del contenido de la tarjeta."
-- cardList[].image: image (Image)
-- cardList[].buttonText: textInput (Button Text); default "Ver más"
-- cardList[].buttonAction: action (Button Action); optional
-- hoverBtnEffect: 'scale' | 'shadow' | 'color' (Button Hover Effect); default "scale"
-- hoverImgEffect: 'zoom' | 'grayscale' | 'perspective' (Image Hover Effect); default "zoom"
-- globalLayout: 'vertical' | 'horizontal' | 'centered' | 'overlaid' (Layout Composition); default "vertical"
-- globalStyle: 'minimalist' | 'glassmorphism' | 'brutalist' | 'retro' | 'dark' | '3d' (Aesthetic Style); default "minimalist"
-- titleFont: fontFamily (Title Font); default "Montserrat"
-- bodyFont: fontFamily (Body Font); default "Open Sans"
-- bgColor: colorInput (Background Color (Container)); default "#ffffff"
-- accentColor: colorInput (Accent Color); default "#8b7355"
-- titleColor: colorInput (Title Color); default "#333333"
-- bodyColor: colorInput (Text Color); default "#333333"
-- btnColor: colorInput (Button Color); default "#000000"
-- btnTextColor: colorInput (Button Text Color); default "#ffffff"
-- navBgColor: colorInput (Navigation Button Color); default "#ffffff"
-- navIconColor: colorInput (Navigation Icon Color); default "#333333"
-
-## minimalBlock
-
-### Aesthetic Card Composer (@saruman/cardComposition)
-
-- cardList: list (Composition); min 1, max 10
-- cardList[].title: textInput (Title); default "Título de la Tarjeta"
-- cardList[].body: textArea (Body Text); default "Descripción detallada del contenido de la tarjeta."
-- cardList[].image: image (Image)
-- cardList[].buttonText: textInput (Button Text); default "Ver más"
-- cardList[].buttonAction: action (Button Action); optional
-- hoverBtnEffect: 'scale' | 'shadow' | 'color' (Button Hover Effect); default "scale"
-- hoverImgEffect: 'zoom' | 'grayscale' | 'perspective' (Image Hover Effect); default "zoom"
-- globalLayout: 'vertical' | 'horizontal' | 'centered' | 'overlaid' (Layout Composition); default "vertical"
-- globalStyle: 'minimalist' | 'glassmorphism' | 'brutalist' | 'retro' | 'dark' | '3d' (Aesthetic Style); default "minimalist"
-- titleFont: fontFamily (Title Font); default "Montserrat"
-- bodyFont: fontFamily (Body Font); default "Open Sans"
-- bgColor: colorInput (Background Color (Container)); default "#ffffff"
-- accentColor: colorInput (Accent Color); default "#8b7355"
-- titleColor: colorInput (Title Color); default "#333333"
-- bodyColor: colorInput (Text Color); default "#333333"
-- btnColor: colorInput (Button Color); default "#000000"
-- btnTextColor: colorInput (Button Text Color); default "#ffffff"
-- navBgColor: colorInput (Navigation Button Color); default "#ffffff"
-- navIconColor: colorInput (Navigation Icon Color); default "#333333"
-
-## darkBlock
-
-### Aesthetic Card Composer (@saruman/cardComposition)
-
-- cardList: list (Composition); min 1, max 10
-- cardList[].title: textInput (Title); default "Título de la Tarjeta"
-- cardList[].body: textArea (Body Text); default "Descripción detallada del contenido de la tarjeta."
-- cardList[].image: image (Image)
-- cardList[].buttonText: textInput (Button Text); default "Ver más"
-- cardList[].buttonAction: action (Button Action); optional
-- hoverBtnEffect: 'scale' | 'shadow' | 'color' (Button Hover Effect); default "scale"
-- hoverImgEffect: 'zoom' | 'grayscale' | 'perspective' (Image Hover Effect); default "zoom"
-- globalLayout: 'vertical' | 'horizontal' | 'centered' | 'overlaid' (Layout Composition); default "vertical"
-- globalStyle: 'minimalist' | 'glassmorphism' | 'brutalist' | 'retro' | 'dark' | '3d' (Aesthetic Style); default "minimalist"
-- titleFont: fontFamily (Title Font); default "Montserrat"
-- bodyFont: fontFamily (Body Font); default "Open Sans"
-- bgColor: colorInput (Background Color (Container)); default "#ffffff"
-- accentColor: colorInput (Accent Color); default "#8b7355"
-- titleColor: colorInput (Title Color); default "#333333"
-- bodyColor: colorInput (Text Color); default "#333333"
-- btnColor: colorInput (Button Color); default "#000000"
-- btnTextColor: colorInput (Button Text Color); default "#ffffff"
-- navBgColor: colorInput (Navigation Button Color); default "#ffffff"
-- navIconColor: colorInput (Navigation Icon Color); default "#333333"
-
-## multipageBlock
-
-The local editor's Components panel had none (gsWidget threw "variant 0; it has 0").
-
-### Blog Slider (@saruman/blogSlider)
-
-- slides: list (Slide)
-- slides[].image: image (Image)
-- slides[].subtitle: textInput (Subtitle); default "26 December 2024"
-- slides[].title: textInput (Title); default "New Article"
-- slides[].description: textArea (Description); default "Write a brief summary of your blog post here to engage your readers."
-- slides[].buttonLabel: textInput (Button Text); default "READ MORE"
-- slides[].buttonAction: action (Button Action); optional
-- titleColor: colorInput (Title Color); default "#0d0925"
-- titleFont: fontFamily (Title Font); default "Fira Sans"
-- subtitleColor: colorInput (Subtitle Color); default "#7b7992"
-- descriptionColor: colorInput (Description Color); default "#4e4a67"
-- subtitleDescriptionFont: fontFamily (Subtitle and Description Font); default "Fira Sans"
-- buttonBgColor: colorInput (Button Fill Color); default "#fd3838"
-- buttonTextColor: colorInput (Button Text Color); default "#ffffff"
-- buttonFont: fontFamily (Button Font); default "Fira Sans"
-- imageMask: switch (Gradient color on image); default true
-- imageColor1: colorInput (Image Gradient Color 1); default "#fe8a39", only when imageMask != false
-- imageColor2: colorInput (Image Gradient Color 2); default "#fd6038", only when imageMask != false
-- imageColor3: colorInput (Image Gradient Color 3); default "#fd3838", only when imageMask != false
-- gradientBackground: switch (Gradient background color); default true
-- backgroundColorStart: colorInput (Background Gradient Start); default "#FFE53B", only when gradientBackground != false
-- primaryColor: colorInput (Primary Gradient Color); default "#fe8a39", only when gradientBackground != false
-- secondaryColor: colorInput (Secondary Gradient Color); default "#fd3838", only when gradientBackground != false
-- cardBackgroundColor: colorInput (Slide Background Color); default "#ffffff"
-- activePaginationColor: colorInput (Current Slide Color); default "#fd3838"
-- inactivePaginationColor: colorInput (Inactive Slide Color); default "#062744"
 
 ## rotaryBanner
 
@@ -198,6 +98,28 @@ The local editor's Components panel had none (gsWidget threw "variant 0; it has 
 - speed: textInput (Auto Speed / Duration); default "10"
 - direction: 'forward' | 'backward' (Movement Direction); default "forward"
 - pauseOnHover: switch (Pause on Hover); default true
+
+## block
+
+### Layout block (@designteam/layoutBlock)
+
+- pages: list (Pages); min 1, max 12
+- pages[].pageImage: image (Image); optional
+- pages[].pageTitle: textInput (Title); default "New page", up to 90 characters
+- pages[].pageDescription: textArea (Text)
+- pages[].buttonText: textInput (Button text); default "Learn more", up to 40 characters
+- pages[].buttonLink: textInput (Button link); default ""
+- layout: 'vertical' | 'horizontal' | 'overlay' | 'editorial' | 'glassmorphism' (Layout); default "editorial"
+- imagePosition: 'left' | 'right' (Image position (horizontal and editorial layouts)); default "right"
+- cornerRadius: 'square' | 'soft' | 'rounded' (Corners); default "soft"
+- roundedContainer: switch (Rounded container corners); default true
+- enableImageZoom: switch (Image zoom); default true
+- transitionStyle: 'morph' | 'depth' | 'reveal' | 'none' (Page transition); default "morph"
+- headingFontFamily: fontFamily (Title font); default "Playfair Display"
+- bodyFontFamily: fontFamily (Text font); default "Inter"
+- backgroundColor: colorInput (Background color); default "#FAF7F2"
+- textColor: colorInput (Text color); default "#1E1C19"
+- accentColor: colorInput (Accent color); default "#D1C8E4"
 
 ## dynamicTimeline
 
@@ -219,22 +141,6 @@ The local editor's Components panel had none (gsWidget threw "variant 0; it has 
 - backgroundColor: colorInput (Background Color); default "#FFFFFF"
 - titleColor: colorInput (Title Color); default "#121212"
 - textColor: colorInput (Text Color); default "#121212"
-
-## gradientBackground
-
-### Abstract Background Generator (@saruman/gradientBackground)
-
-- gradientType: 'linear' | 'radial' | 'mesh' | 'aurora' (Gradient Type); default "mesh"
-- colorStops: list (Gradient Colors); min 2, max 6
-- colorStops[].color: colorInput (Color Stop); default "#6C29FF"
-- patternSize: 'small' | 'medium' | 'large' (Pattern Size); default "medium"
-- motionStyle: 'none' | 'flow' | 'breathing' | 'wave' | 'current' | 'aurora' (Motion Style); default "flow"
-- animationSpeed: 'slow' | 'medium' | 'fast' (Animation Speed); default "medium"
-- pointerReaction: 'soft' | 'medium' | 'strong' (Pointer Reaction); default "medium"
-- specialPointerEnabled: switch (Special Pointer); default false
-- specialPointerColor: colorInput (Special Pointer Color); default "#ffffff", only when specialPointerEnabled
-- noiseToggle: 'true' | 'false' (Enable Texture); default "true"
-- noiseIntensity: textInput (Grain Intensity (%)); default "20", only when noiseToggle == "true"
 
 ## holographicCard
 
@@ -292,39 +198,32 @@ Left out, forefrontImage keeps its own icon (a banana emoji) and the background 
 
 ## cardCarousel
 
-At 720 wide its texts covered the posters and it ran off the right edge (displayMode compact did not help): give it the full width of the slide, or draw the cards. Its "ANTERIOR / SIGUIENTE" are fixed in Spanish.
+### Card carousel (@designteam/cardCarousel)
 
-### Interactive Product Cards (@saruman/coloredCardCarousel)
-
-- productList: list (Card List); min 1, max 10
-- productList[].poster: image (Image); optional
-- productList[].collection: textInput (Highlighted text); default "Exclusive Edition"
-- productList[].title: textInput (Title); default "Modern Product"
-- productList[].price: textInput (Subtitle); default "Starting at $99"
-- productList[].buttonText: textInput (Button text); default "View more"
-- productList[].bgColorStart: colorInput (Gradient Start Color); default "#ffffff", optional, only when displayMode != "compact"
-- productList[].bgColorEnd: colorInput (Gradient End Color); default "#eeeeee", optional, only when displayMode != "compact"
-- productList[].clickAction: action (Click Action); optional
-- prevButtonText: textInput (Previous button text); default "Previous"
-- nextButtonText: textInput (Next button text); default "Next"
-- displayMode: 'expanded' | 'compact' (Display mode); default "expanded"
-- showNavButtons: switch (Show navigation buttons); default true
-- titleFontFamily: fontFamily (Title font); default "Unbounded"
-- titleTextColor: colorInput (Titles color); default "#121212", optional
-- titleAlignment: 'left' | 'center' | 'right' (Title alignment); default "left"
-- subtitleFontFamily: fontFamily (Subtitle font); default "DM Sans"
-- priceColor: colorInput (Subtitle color); default "#F73C69", optional
-- subtitleAlignment: 'left' | 'center' | 'right' (Subtitle alignment); default "left"
-- collectionFontFamily: fontFamily (Highlighted text font); default "DM Sans"
-- collectionTextColor: colorInput (Highlighted text color); default "#6C29FF", optional
-- collectionAlignment: 'left' | 'center' | 'right' (Highlighted text alignment); default "left"
-- buttonFontFamily: fontFamily (Button font); default "Unbounded"
-- buttonFontColor: colorInput (Button font color); default "#ffffff", optional
-- buttonActiveColor: colorInput (Active button color); default "#6C29FF", optional
-- buttonInactiveColor: colorInput (Inactive button color); default "#121212", optional, only when displayMode != "compact"
-- navButtonFontFamily: fontFamily (Navigation button font); default "Unbounded", only when showNavButtons && displayMode != "expanded"
-- navButtonFontColor: colorInput (Navigation button font color); default "#121212", optional, only when showNavButtons && displayMode != "expanded"
-- navButtonLineColor: colorInput (Navigation button line color); default "#D1D1D1", optional, only when showNavButtons
+- cards: list (Cards); min 1, max 10
+- cards[].image: image (Image); optional
+- cards[].tag: textInput (Tag); default "", up to 30 characters
+- cards[].title: textInput (Title); default "", up to 50 characters
+- cards[].text: textArea (Text); default "", up to 140 characters
+- cards[].buttonText: textInput (Button text); default "", up to 20 characters
+- cards[].clickAction: action (Button action); optional
+- cards[].cardColor: colorInput (Card color); default "#CFE3D0"
+- onCompletedAction: action (Action on reaching the last card); optional
+- cardLayout: 'framedImage' | 'fullImage' | 'numbered' | 'profile' (Card layout); default "fullImage"
+- arrangement: 'row' | 'deck' | 'vertical' | 'fan' (Arrangement); default "row"
+- titleFontFamily: fontFamily (Title font); default "Poppins"
+- titleColor: colorInput (Title color); default "rgba(20, 36, 27, 1)"
+- titleSize: 'small' | 'medium' | 'large' | 'extraLarge' (Title size); default "medium"
+- titleBold: switch (Bold title); default true
+- bodyFontFamily: fontFamily (Text font); default "Nunito"
+- bodyTextColor: colorInput (Text color); default "rgba(91, 102, 96, 1)"
+- bodyTextSize: 'small' | 'medium' | 'large' | 'extraLarge' (Text size); default "medium"
+- bodyTextBold: switch (Bold text); default false
+- backgroundColor: colorInput (Background); default "rgba(238, 243, 236, 1)"
+- transparentBackground: switch (No background); default true
+- surfaceColor: colorInput (Surface); default "rgba(255, 255, 255, 1)"
+- primaryColor: colorInput (Main color); default "rgba(22, 51, 34, 1)"
+- accentColor: colorInput (Accent color); default "rgba(62, 142, 94, 1)"
 
 ## accordion
 
@@ -397,7 +296,7 @@ At 708 wide it showed one huge card with a scroll: give it the full width of the
 - overlayColor: colorInput (Hover Overlay Color); default "#EB7498", optional
 - backgroundColor: colorInput (Grid Background Color); default "#304056", optional
 - textPosition: 'top' | 'center' | 'bottom' (Position); default "bottom"
-- textAlign: 'left' | 'right' | 'center' (Alignment); default "left"
+- textAlign: 'left' | 'center' | 'right' (Alignment); default "left"
 - titleFontFamily: fontFamily (Title Font); default "Unbounded"
 - titleFontSize: textInput (Title Font Size (px)); default "24"
 - titleColor: colorInput (Title Color); default "#FFFFFF", optional
@@ -486,6 +385,8 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 
 ## carousels
 
+Variants (options.variant): 0 Galería horizontal apilada, 1 Galería vertical apilada, 2 Galería izquierda, 3 Galería abajo, 4 Galería horizontal, 5 Galería vertical, 6 Deslizador horizontal, 7 Deslizador vertical.
+
 ### @genially/gallery (@genially/gallery)
 
 - slideList: list; min 3, max 30
@@ -499,6 +400,8 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 
 ## mosaics
 
+Variants (options.variant): 0 Mosaico horizontal, 1 Mosaico vertical, 2 Mosaico masonry horizontal, 3 Mosaico masonry vertical.
+
 ### @genially/mosaic (@genially/mosaic)
 
 - slideList: list; min 4, max 4
@@ -508,6 +411,8 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 - showAlternativeTextButton: switch; default false
 
 ## comparisons
+
+Variants (options.variant): 0 Comparador horizontal, 1 Comparador vertical.
 
 ### @genially/juxtapose (@genially/juxtapose)
 
@@ -519,26 +424,27 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 
 ## slidingCarousel
 
-### Interactive Asymmetric Carousel (@saruman/imageSlider)
+### Infinite gallery (@designteam/infiniteGallery)
 
-- gridItems: list (Media Items (Max 24)); min 1, max 24
-- gridItems[].title: textInput (Item Title); default "Nuevo Medio"
-- gridItems[].mediaType: 'image' | 'video' (Media Type); default "image"
-- gridItems[].image: image (Image)
-- gridItems[].videoUrl: textInput (Video URL); default ""
-- gridItems[].clickAction: action (On Click Action); optional
-- displacementIntensity: 'low' | 'medium' | 'high' (Displacement Intensity); default "medium"
-- contractionScale: '1.0' | '0.75' | '0.5' (Contraction Animation); default "0.75"
-- videoBehavior: switch (Play Videos on Hover); default false
-- headerFont: fontFamily (Title Font); default "Unbounded"
-- titleColor: colorInput (Title Color); default "#FFFFFF"
-- gridBgColor: colorInput (Canvas Background Color); default "#FFFFFF"
-- borderRadius: textInput (Corner Rounding (px)); default "16"
-- asymmetryOffset: switch (Asymmetric Rows); default true
-- useCustomCursor: switch (Custom Cursor); default true
-- cursorImage: image (Cursor Image); optional, only when useCustomCursor
-- cursorSize: textInput (Cursor Size (px)); default "32", only when useCustomCursor
-- rotationSpeed: '30' | '20' | '10' (Rotation Speed); default "20"
+- images: list (Images); min 1, max 24
+- images[].image: image (Image); optional
+- images[].title: textInput (Title); default "", up to 40 characters
+- layout: 'rows' | 'columns' | 'infiniteCanvas' (Layout); default "columns"
+- rowsOrColumns: 'auto' | '1' | '2' | '3' | '4' (Rows or columns); default "auto"
+- captionMode: 'hover' | 'always' (Titles); default "always"
+- fitToFrame: switch (Fit to frame); default false
+- logoMode: switch (Colour on hover); default false
+- speed: 'slow' | 'normal' | 'fast' (Speed); default "slow"
+- bodyFontFamily: fontFamily (Text font); default "Italiana"
+- bodyTextColor: colorInput (Text colour); default "#2B2A28"
+- bodyTextSize: 'small' | 'medium' | 'large' | 'extraLarge' (Text size); default "medium"
+- bodyTextBold: switch (Bold text); default false
+- showBackground: switch (Background); default true
+- backgroundColor: colorInput (Background colour); default "rgba(0, 0, 0, 1)", only when showBackground
+- surfaceColor: colorInput (Surface colour); default "rgba(247, 243, 236, 1)"
+- primaryColor: colorInput (Main colour); default "#C7764E"
+- textOverImageStyle: 'plain' | 'gradient' | 'surface' | 'pill' (Text style); default "gradient"
+- textOverlayColor: colorInput (Gradient and pill colour); default "#1F1D1A"
 
 ## roundCarousel
 
@@ -605,25 +511,26 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 - clickSteps: textInput (Number of Clicks); default "10", only when depixelationMode == "clicks"
 - completionAction: action (Action on Completion); optional
 
-## mobileMockup
+## prototype
 
-### Automatic Image Viewer (@saruman/devices)
+### Prototype (@designteam/screenShowcase)
 
-- deviceType: 'laptop' | 'smartphone' | 'tablet' | 'monitor' | 'tv' (Device Preset); default "laptop"
-- viewAngle: 'frontal' | 'angled' (View Perspective); default "frontal"
-- screenImage: image (Image)
-- imageFit: 'cover' | 'contain' (Image Fit); default "cover"
-- clickAction: action (Action on click); optional
-
-## computerMockup
-
-### Automatic Image Viewer (@saruman/devices)
-
-- deviceType: 'laptop' | 'smartphone' | 'tablet' | 'monitor' | 'tv' (Device Preset); default "laptop"
-- viewAngle: 'frontal' | 'angled' (View Perspective); default "frontal"
-- screenImage: image (Image)
-- imageFit: 'cover' | 'contain' (Image Fit); default "cover"
-- clickAction: action (Action on click); optional
+- mediaType: 'image' | 'video' (Content type); default "image"
+- mediaImage: image (Image on the screen); optional
+- videoUrl: textInput (Video link); default "https://youtu.be/L15ZB30-shU?si=-mo7VgagD4zBDqWR", up to 500 characters
+- videoAutoplay: switch (Play automatically (muted)); default true
+- videoLoop: switch (Play in a loop); default false
+- videoControls: switch (Show player controls); default true
+- showButton: switch (Show button); default false
+- buttonText: textInput (Button text); default "Click"
+- buttonAction: action (Action); optional
+- device: 'laptop' | 'smartphone' | 'monitor' | 'tv_frame' (Model); default "tv_frame"
+- finish: 'silver' | 'spaceGray' | 'midnight' | 'gold' | 'custom' (Finish); default "midnight"
+- customFinishColor: colorInput (Body colour); default "rgba(47, 149, 255, 1)"
+- shadow: 'none' | 'soft' | 'floating' (Shadow); default "soft"
+- buttonFontFamily: fontFamily (Button font); default "Arial"
+- buttonColor: colorInput (Button color); default "#000000"
+- buttonTextColor: colorInput (Button text color); default "#ffffff"
 
 ## imageTrail
 
@@ -645,6 +552,10 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 - cursorSize: '32' | '48' | '64' (Cursor Size); default "48", only when customCursorEnabled
 
 ## findThePair
+
+Variant 1 ("Emparejar diferentes") pairs each item's image with its imagePair, two pictures. It does not pair a picture with a text-only card (seen on 3 Dec 2026): with imagePair left empty only the cards with a picture appear. Give every item both pictures; for a picture and a word, give the word as a picture of its own.
+
+Variants (options.variant): 0 Emparejar idénticos, 1 Emparejar diferentes.
 
 ### @genially/find-the-pair (@genially/find-the-pair)
 
@@ -700,30 +611,36 @@ Its "REINICIAR" is fixed in Spanish. With three cards the third was cut at the r
 
 ## wordSorter
 
-### Word Classifier (@saruman/wordsClassifier)
+### Word classifier (@designteam/wordClassifier)
 
-- gameMode: 'returnIncorrect' | 'resetAll' (Game Mode); default "returnIncorrect"
-- maxAttempts: textInput (Maximum Attempts); default "3", up to 1 characters
-- backgroundColor: colorInput (Word Background Color); default "#FFFFFF"
-- correctColor: colorInput (Correct Word Background Color); default "#4CAF50"
-- incorrectColor: colorInput (Incorrect Word Background Color); default "#F44336"
-- textColor: colorInput (Text Color); default "#121212"
-- fontFamily: fontFamily (Font Family); default "Arial"
-- boxesBorderColor: colorInput (Boxes Border Color); default "#CCCCCC"
-- selectionColor: colorInput (Selection Color); default "#2196F3"
-- buttonBackgroundColor: colorInput (Buttons Color); default "#2196F3"
-- buttonTextColor: colorInput (Buttons Text Color); default "#FFFFFF"
+- instructionText: textInput (Instruction); default "Sort each word into its category", up to 100 characters
 - categories: list (Categories); min 2, max 4
-- categories[].categoryName: textInput (Category Name); default "", up to 50 characters
-- wordsToClassify: list (Words to Classify); min 4, max 24
-- wordsToClassify[].wordText: textInput (Word); default "", up to 100 characters
-- wordsToClassify[].correctCategoryName: textInput (Correct Category); default "Category 1", up to 50 characters
-- validateButtonText: textInput (Validate Button Text); default "Validate"
-- resetButtonText: textInput (Reset Button Text); default "Reset All"
-- attemptsLeftPrefix: textInput (Attempts Left Prefix); default "Attempts left: "
-- attemptsLeftSuffix: textInput (Attempts Left Suffix); default ""
-- onGameCompleteSuccessAction: action (On Game Success); optional
-- onGameCompleteFailureAction: action (On Game Failure); optional
+- categories[].name: textInput (Category name); default "", up to 40 characters
+- categories[].words: list (Words); min 1, max 6
+- categories[].words[].text: textInput (Word); default "", up to 40 characters
+- attempts: '1' | '2' | '3' | 'unlimited' (Attempts); default "3"
+- returnMode: 'wrongOnly' | 'all' (Words that go back to the tray after a mistake); default "wrongOnly"
+- comprobarConErroresSoundAction: action (Sound when checking with mistakes); optional
+- successMessage: textArea (Success message); default "All sorted! Every animal is in its group."
+- actividadCompletadaSoundAction: action (Success sound); optional
+- onCompletedAction: action (Success action); optional
+- failMessage: textArea (Fail message); default "Out of attempts. Review the categories.", only when attempts != "unlimited"
+- onFailAction: action (Fail action); optional, only when attempts != "unlimited"
+- titleFontFamily: fontFamily (Font); default "Inter"
+- titleColor: colorInput (Color of the instruction and attempts); default "rgba(19, 38, 58, 1)"
+- titleSize: 'small' | 'medium' | 'large' | 'extraLarge' (Size); default "medium"
+- titleBold: switch (Bold); default false
+- bodyFontFamily: fontFamily (Font); default "Work Sans"
+- bodyTextColor: colorInput (Color); default "rgba(70, 88, 107, 1)"
+- bodyTextSize: 'small' | 'medium' | 'large' | 'extraLarge' (Size); default "medium"
+- bodyTextBold: switch (Bold); default false
+- noBackground: switch (No background); default false
+- backgroundColor: colorInput (Background); default "rgba(243, 247, 251, 1)", only when noBackground != true
+- surfaceColor: colorInput (Tray and words); default "rgba(255, 255, 255, 1)"
+- categoryColor: colorInput (Categories); default "rgba(220, 234, 247, 1)"
+- primaryColor: colorInput (Check button); default "rgba(143, 195, 247, 1)"
+- correctColor: colorInput (Correct words); default "rgba(194, 232, 210, 1)"
+- wrongColor: colorInput (Wrong words); default "rgba(245, 192, 184, 1)"
 
 ## mathOperations
 
@@ -765,7 +682,7 @@ keyboardPosition 'top' with layoutOrientation 'horizontal' showed only the gallo
 - winAction: action (Action on win); optional
 - loseAction: action (Action on lose); optional
 - mistakeActions: action (Action on mistake); optional
-- hangmanSize: 'large' | 'medium' | 'small' (Hangman Size); default "large"
+- hangmanSize: 'small' | 'medium' | 'large' (Hangman Size); default "large"
 - maxMistakes: '6' | '7' | '8' | '9' | '10' (Number of Attempts); default "6"
 - keyboardLanguage: 'standard' | 'es' | 'pt' | 'de' | 'fr' | 'he' (Keyboard Language); default "standard"
 - layoutOrientation: 'vertical' | 'horizontal' (Layout Orientation); default "vertical"
@@ -1123,6 +1040,8 @@ Its feedback icons are gallery fields a deck can't set.
 
 ## timer
 
+Variants (options.variant): 0 Temporizador estándar, 1 Temporizador Crono, 2 Temporizador Retro, 3 Temporizador Arena, 4 Temporizador Barra, 5 Temporizador Akihabara, 6 Temporizador minimal, 7 Temporizador animated gradient, 8 Temporizador Flipclock, 9 Temporizador numeros deslizantes, 10 Temporizador modern sandy.
+
 ### @genially/timer (@genially/timer)
 
 - initialTime: timeInput (milliseconds); min 0, max 5999000
@@ -1139,6 +1058,8 @@ Its feedback icons are gallery fields a deck can't set.
 
 ## stopwatch
 
+Variants (options.variant): 0 Cronómetro Estándar, 1 Cronómetro Crono, 2 Cronómetro Retro, 3 Cronómetro Arena, 4 Cronómetro Barra, 5 Cronómetro Akihabara, 6 Cronómetro animated gradient, 7 Cronómetro minimal, 8 Cronómetro números deslizantes, 9 Cronómetro flipclock, 10 Cronómetro modern sandy.
+
 ### @genially/chronometer (@genially/chronometer)
 
 - automaticStart: switch; default true
@@ -1148,29 +1069,13 @@ Its feedback icons are gallery fields a deck can't set.
 
 ## countdownToDate
 
-No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). 6 variants (options.variant).
-
-## progressBar
-
-It shows on every slide of the genially, not only the one it is put on: the slides it shows on (slidesToDisplay) are a field a deck can't set.
-
-### @genially/progress-bar (@genially/progress-bar)
-
-- slidesToDisplay: slideSelector; only when showSlideSelector
-- onEndAction: action; optional
-- variant: 'minimal-light' | 'minimal-dark' | 'glassmorphism' | 'circle' | 'glow-effect-light' | 'glow-effect-dark'; default "minimal-light"
-- barGradientColor1: colorInput; default "rgba(252,81,63,1)", only when variant == "glassmorphism"
-- barGradientColor2: colorInput; default "rgba(245,178,61,1)", only when variant == "glassmorphism"
-- barGradientColor3: colorInput; default "rgba(146,226,68,1)", only when variant == "glassmorphism"
-- barColor: colorInput; default "rgba(18,18,18,1)", only when !variant == "glassmorphism"
-- backgroundColor: colorInput; default "rgba(232,230,240,1)", only when !variant == "glow-effect-light" or variant == "glow-effect-dark"
-- showPercentage: switch; default true
-- textColor: colorInput; default "rgba(18,18,18,1)", only when showPercentage
-- showSlideSelector: switch (Show slide selector); default true
+No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). Variants (options.variant): 0 Cuenta atrás Estándar, 1 Cuenta atrás Crono, 2 Cuenta atrás Retro, 3 Cuenta atrás Arena, 4 Cuenta atrás Barra, 5 Cuenta atrás Akihabara.
 
 ## navigationMenu
 
 It shows on every slide of the genially, not only the one it is put on: the slides it shows on (slidesToDisplay) are a field a deck can't set. Its colours are style fields a deck can't set either, and its labels are in Spanish ("Primera página"). Its items only go to slides ({ goTo }): a sound made the editor throw on every later slide change.
+
+Variants (options.variant): 0 Menú horizontal, 1 Menú hamburguesa.
 
 ### @genially/menu (@genially/menu)
 
@@ -1186,6 +1091,51 @@ It shows on every slide of the genially, not only the one it is put on: the slid
 - backgroundColor: style (Background color); default "rgba(0, 0, 0, 0.70)"
 - hamburgerIconColor: style (Hamburger icon color); default "rgb(255, 255, 255)"
 - showSlideSelector: switch (Show slide selector); default true
+
+## progressBar
+
+It shows on every slide of the genially, not only the one it is put on: the slides it shows on (slidesToDisplay) are a field a deck can't set.
+
+Variants (options.variant): 0 Minimal Light Progress Bar, 1 Minimal Dark Progress Bar, 2 Glassmorphic Progress Bar, 3 Circle Progress Bar, 4 Glow Dark Progress Bar, 5 Glow Light Progress Bar.
+
+### @genially/progress-bar (@genially/progress-bar)
+
+- slidesToDisplay: slideSelector; only when showSlideSelector
+- onEndAction: action; optional
+- variant: 'minimal-light' | 'minimal-dark' | 'glassmorphism' | 'circle' | 'glow-effect-light' | 'glow-effect-dark'; default "minimal-light"
+- barGradientColor1: colorInput; default "rgba(252,81,63,1)", only when variant == "glassmorphism"
+- barGradientColor2: colorInput; default "rgba(245,178,61,1)", only when variant == "glassmorphism"
+- barGradientColor3: colorInput; default "rgba(146,226,68,1)", only when variant == "glassmorphism"
+- barColor: colorInput; default "rgba(18,18,18,1)", only when !variant == "glassmorphism"
+- backgroundColor: colorInput; default "rgba(232,230,240,1)", only when !variant == "glow-effect-light" or variant == "glow-effect-dark"
+- showPercentage: switch; default true
+- textColor: colorInput; default "rgba(18,18,18,1)", only when showPercentage
+- showSlideSelector: switch (Show slide selector); default true
+
+## index
+
+### Smart Index (@saruman/smartIndex)
+
+- items: list (Blocks); min 2, max 10
+- items[].title: textInput (Title); default ""
+- items[].image: image (Image (optional)); optional
+- items[].shape: 'bento' | 'feature' | 'squares' | 'squaresSmall' | 'stripes' (Image presentation); default "bento"
+- items[].action: action (Click action); optional
+- showNumbers: switch (Show block numbering); default true
+- panelRight: switch (Visual panel on the right); default true
+- layerColor: colorInput (Grid color); default "#243B53", optional
+- overlayColor: colorInput (Image color); default "#243B53", optional
+- layerOpacity: numberInput (Image color opacity (%)); default 55, min 0, max 100
+- titleColor: colorInput (Titles color); default "#0f172a", optional
+- titleSize: 'small' | 'medium' | 'large' (Titles size); default "medium"
+- blockGap: numberInput (Space between blocks (px)); default 12, min 0, max 60
+- fontFamily: fontFamily (Titles font); default "Inter"
+- numberColor: colorInput (Numbers color); default "#94a3b8", optional, only when showNumbers
+- numberFont: fontFamily (Numbers font); default "Inter", only when showNumbers
+- numberSize: 'small' | 'medium' | 'large' (Numbers size); default "small", only when showNumbers
+- showLine: switch (Show line); default true
+- lineColor: colorInput (Line color); default "#0f172a", optional, only when showLine
+- lineWidth: numberInput (Line thickness (px)); default 3, min 1, max 20, only when showLine
 
 ## calculator
 
@@ -1353,25 +1303,6 @@ It shows on every slide of the genially, not only the one it is put on: the slid
 - onClickAction: action (On click action); optional
 - animationDuration: textInput (Animation duration (ms)); default "700"
 
-## typewriter
-
-It keeps its proportions: given 560 × 120 it came out 193 wide, and in a 1120 box 209 × 130, which broke the words ("This tex / t was ty"). Give a width, leave the height out and check it.
-
-### Text Reveal (@saruman/machineEffectWriting)
-
-- textContent: textArea (Text to reveal)
-- fontFamily: fontFamily (Font family); default "Roboto"
-- fontSize: textInput (Font size (px)); default "32"
-- lineHeight: textInput (Line height); default "1.4"
-- textColor: colorInput (Text color); default "#1A1A1A"
-- backgroundColor: colorInput (Background color); default "#FFFFFF"
-- alignment: 'left' | 'center' | 'right' | 'justify' (Alignment); default "center"
-- revealMode: 'letter' | 'word' | 'line' (Reveal mode); default "word"
-- effectType: 'none' | 'fade' | 'fade-slide' (Transition effect); default "fade-slide"
-- speed: textInput (Speed (delay per unit in seconds)); default "0.05"
-- initialDelay: textInput (Initial delay (seconds)); default "0.5"
-- clickAction: action (Click action); optional
-
 ## roller
 
 It keeps its proportions and centres its line in the box it is given, over whatever is below: give it a box of its own, the height of one line.
@@ -1434,25 +1365,6 @@ It keeps its proportions and centres its line in the box it is given, over whate
 - animationSpeed: textInput (Animation Speed); default "5", only when animationEnabled
 - orbitDirection: 'normal' | 'reverse' (Orbit Direction); default "normal", only when animationEnabled && shapeMode == "circular"
 
-## gradient
-
-It keeps its proportions and centres its line in the box it is given, over whatever is below: give it a box of its own, the height of one line.
-
-### Animated Gradient Text (@saruman/gradientText)
-
-- textContent: textInput (Text content); default "GRADIENT"
-- fontFamily: fontFamily (Font family); default "Unbounded"
-- fontWeight: 'normal' | 'bold' (Font weight); default "bold"
-- fontSize: textInput (Font size (px)); default "80"
-- letterSpacing: textInput (Letter spacing (px)); default "0"
-- textAlign: 'left' | 'center' | 'right' (Alignment); default "center"
-- onClickAction: action (Click action); optional
-- clickAnimation: 'none' | 'pulse' | 'scale' (Click animation); default "pulse"
-- gradientType: 'linear' | 'radial' (Type); default "linear"
-- animationDuration: textInput (Animation speed (s)); default "4"
-- gradientColors: list (Gradient colors); min 2, max 6
-- gradientColors[].color: colorInput (Color); default "#6C29FF"
-
 ## wordCloud
 
 ### Interactive Word Cloud (@saruman/wordCloud)
@@ -1469,23 +1381,7 @@ It keeps its proportions and centres its line in the box it is given, over whate
 
 ## dialog
 
-### Speech Bubble Generator (@saruman/speechBubble)
-
-- bubbleText: textArea (Bubble text); default "Hello! I automatically resize to fit your thoughts. Type something here!"
-- fontFamily: fontFamily (Font family); default "DM Sans"
-- fontSize: textInput (Font size (px)); default "18"
-- textColor: colorInput (Text color); default "#121212"
-- textAlign: 'left' | 'center' | 'right' (Alignment); default "center"
-- bubbleStyle: 'speech' | 'thinking' (Bubble style); default "speech"
-- tailPosition: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'left' | 'right' | 'none' (Tail position); default "bottom-left"
-- padding: textInput (Internal padding (px)); default "24"
-- bubbleColor: colorInput (Bubble color); default "#FFFFFF"
-- borderColor: colorInput (Border color); default "#6C29FF"
-- borderWidth: textInput (Border thickness (px)); default "3"
-- showShadow: switch (Apply shadow); default true
-- onClickAction: action (Click action (optional)); optional
-
-## cloudDialog
+Variants (options.variant): 0 Diálogo simple, 1 Diálogo nube.
 
 ### Speech Bubble Generator (@saruman/speechBubble)
 
@@ -1505,43 +1401,39 @@ It keeps its proportions and centres its line in the box it is given, over whate
 
 ## dice
 
-No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). 5 variants (options.variant).
+No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). Variants (options.variant): 0 Dado colores, 1 Dado, 2 Dado operaciones, 3 Dado ocho, 4 Dado direcciones.
 
 ## coin
 
-No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). 3 variants (options.variant).
+No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). Variants (options.variant): 0 Moneda ganar, 1 Moneda si-no, 2 Moneda cara.
 
 ## randomize
 
-No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). 5 variants (options.variant).
+No config: it goes in as it comes (its settings are on a group, which a deck can't change yet). Variants (options.variant): 0 Caras cuadrado, 1 Polaroid, 2 Jankenpon, 3 Caras círculo, 4 Abecedario.
 
 ## wheel
 
-### Interactive Roulette (@saruman/imageLabelWheel)
+### Spin wheel (@designteam/randomPicker)
 
-- centerLabel: textInput (Core Text); default "¡GIRA!", up to 10 characters, only when showCore == true
-- centerImage: image (Core Image); optional, only when showCore == true
-- coreImageOpacity: textInput (Core Image Opacity (%)); default "100", only when showCore == true
-- segments: list (Segment); min 2, max 20
-- segments[].questionText: textInput (Label); default "PREMIO", up to 60 characters
-- segments[].color: colorInput (Background Color); default "#6C29FF"
-- segments[].textColor: colorInput (Text Color); default "#FFFFFF"
-- segments[].segmentImage: image (Image (Optional)); optional
-- segments[].imageOpacity: textInput (Image Opacity (%)); default "100"
-- segments[].segmentAction: action (Action on Win); optional
-- soundEnabled: switch (Sound on Spin); default true
-- allowRepeats: switch (Allow Repeats); default true
-- showCore: switch (Show Core); default true
-- coreSize: 'small' | 'medium' | 'large' (Core Size); default "medium", only when showCore == true
-- centerFontFamily: fontFamily (Core Font); default "Unbounded", only when showCore == true
-- coreBackgroundColor: colorInput (Core Background Color); default "#6C29FF", only when showCore == true
-- coreTextColor: colorInput (Core Text Color); default "#FFFFFF", only when showCore == true
-- labelSize: 'large' | 'medium' | 'small' (Segment Font Size); default "medium"
-- labelFontFamily: fontFamily (Segment Font); default "DM Sans"
-- separatorLineColor: colorInput (Separator Line Color); default "#121212"
-- separatorLineThickness: textInput (Separator Line Thickness (px)); default "2"
-- pointerColor: colorInput (Pointer Color); default "#6C29FF"
-- pointerSize: textInput (Pointer Size (px)); default "40"
+- options: list (Options); min 0, max 60
+- options[].text: textInput (Text); default "", up to 120 characters
+- options[].image: image (Image (optional)); optional
+- options[].color: colorInput (Segment colour); default "#5B6CFF"
+- resultLabel: textInput (Result card label); default "Selected", up to 40 characters
+- hintText: textInput (Hint text); default "Click to pick", up to 60 characters
+- exhaustedText: textInput (Message when all options are used); default "All options have been picked", up to 80 characters
+- resetButtonText: textInput (Reset button text); default "Reset", up to 30 characters
+- allowRepeats: switch (Allow repeats); default false
+- showHistory: switch (Show history); default true
+- view: 'wheel' | 'vertical' | 'cards' (View); default "wheel"
+- fontFamily: fontFamily (Font); default "KoHo"
+- cardBackImage: image (Card back pattern)
+- pointerColor: colorInput (Wheel pointer and selection band); default "#1A1D24"
+- hubColor: colorInput (Wheel centre); default "#FFFFFF"
+- resultCardColor: colorInput (Result card background); default "#FFFFFF"
+- resultTextColor: colorInput (Result card text); default "#1A1D24"
+- controlColor: colorInput (Reset button and history); default "#5B6CFF"
+- messageTextColor: colorInput (Hint and message text); default "#1A1D24"
 
 ## magicBall
 

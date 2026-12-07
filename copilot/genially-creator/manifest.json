@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
   "manifestVersion": "devPreview",
-  "version": "0.51.2",
+  "version": "0.52.1",
   "id": "cdb2d6be-7d9a-55d9-a275-a191ac876c6d",
   "developer": {
     "name": "Genially",

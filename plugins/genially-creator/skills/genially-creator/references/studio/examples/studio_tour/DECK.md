@@ -252,13 +252,11 @@ window.AG = (() => {
       T(s, [84, y + 15, 420, 28], line, { size: 18, bold: true, fx: 'fade-in', delay: d });
     }
     const colors = [C.violet, C.coral, C.mint, C.sun, C.clay, C.card2];
-    // segmentImage '' on every segment: the wheel comes with library photos in some of them.
-    const segments = ['Lesson', 'Quiz', 'Timeline', 'Flashcards', 'Story', 'Simulation'].map((t, k) => ({
-      questionText: t, color: colors[k], textColor: [C.mint, C.sun].includes(colors[k]) ? C.night : C.white, segmentImage: '',
-    }));
+    // The wheel picks the colour of each option's text itself, by contrast.
+    const options = ['Lesson', 'Quiz', 'Timeline', 'Flashcards', 'Story', 'Simulation'].map((t, k) => ({ text: t, color: colors[k] }));
     const wheel = await gsWidget(s, 'wheel', [640, 150, 440], {
-      segments, centerLabel: 'SPIN', coreBackgroundColor: C.night, coreTextColor: C.white, centerFontFamily: TITLE,
-      labelFontFamily: TITLE, labelSize: 'medium', separatorLineColor: C.night, pointerColor: C.sun,
+      options, hintText: 'Spin', fontFamily: TITLE, pointerColor: C.sun, hubColor: C.white, messageTextColor: C.night,
+      allowRepeats: true, showHistory: false,
     });
     // A widget paints at its own size, not always the rect's: centred in the right half by the size it took.
     const { width: ww, height: wh } = api.getItem(wheel).size;
