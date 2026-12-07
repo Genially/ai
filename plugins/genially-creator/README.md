@@ -10,22 +10,25 @@ slides, pieces or sound to a genially you already have.
 - A Genially account with AI credits.
 - The Genially connector, included with the plugin: you sign in to your Genially account when you install it in Codex,
   or the first time Claude uses it. If you already have the Genially connector, the plugin uses the same one.
-- A browser the agent can control, with the Genially editor open. In Claude Code, use its built-in browser or
-  Claude in Chrome. In Codex, use the browser in the Codex app or its Chrome extension.
-- Without a browser (a chat on the web or on a phone, the Codex CLI alone), Genially's cloud browser builds a new
-  genially instead, through the connector, where your account has it. Changing a genially you already have still
-  needs a browser.
+- Nothing else: it builds in Genially's cloud browser, through the connector, in every app (a chat on the web or on
+  a phone too). It makes new geniallys and changes the ones you already have.
+- A browser the agent can control is only the fallback, for an account that hasn't the cloud browser yet, a day it
+  can't be used, or when you ask to watch your genially being built: in Claude, the built-in browser or Claude in
+  Chrome; in Codex, the browser in the Codex app or its Chrome extension.
 
 ## What it does in your account
 
-- It works inside the Genially editor with your own session.
+- It works inside the Genially editor on your behalf: by default in a browser Genially runs for that genially,
+  which stops when the work is done; in the fallback, in your own browser with your session.
+- While it builds, don't change that genially in your own editor: your save and its save would collide.
 - It spends your team's AI credits only after you approve the cost.
 - It doesn't publish your genially: you publish it yourself from the editor.
 
 ## Data
 
-The plugin works in the Genially editor with your session and sends what it needs to your Genially account through
-`mcp.genially.com`. It stores nothing itself.
+The plugin works in the Genially editor on your behalf and sends what it needs to your Genially account through
+`mcp.genially.com`. It stores nothing itself. Genially keeps the script that draws your genially for a week after
+its last change, so the assistant can change it later.
 See the [Genially privacy policy](https://genially.com/privacy/).
 
 ## Install

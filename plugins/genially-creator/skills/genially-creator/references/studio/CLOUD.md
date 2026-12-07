@@ -1,7 +1,7 @@
 # Building in the cloud browser
 
-For a chat that has no browser of its own (a chat on the web or on a phone, a terminal with no browser tool). The
-planning, the assets, the deck's rules and the review are the same as with a browser. What changes is where the deck
+The way the skill builds a genially by default, in every app, with or without a browser of its own. The planning,
+the assets, the deck's rules and the review are the same as in a browser you drive. What changes is where the deck
 is kept and who drives the editor: the deck lives on Genially's servers in parts, and a browser of Genially's builds
 it there. Nothing in that browser thinks: you plan, write, look at the pictures it sends back and fix.
 
@@ -11,8 +11,8 @@ Two tools of the Genially connector do it:
 - `genially_studio_browser` drives the editor: `open`, `build`, `wait`, `shot`, `tour`, `interact`, `eval`, `save`,
   `close`.
 
-If the connector doesn't have them and you have no browser either, say so at the start and stop: there is no other
-way to build.
+If the connector doesn't have them, build with a browser of your own (the skill, "With a browser of your own"). With
+no browser either, say so at the start and stop: there is no other way to build.
 
 ## What it can't do yet
 
@@ -77,8 +77,8 @@ has). The deck can only draw a slide from scratch, so:
   (the user can go back to it from the editor's version history). If the list is empty, say so and suggest they
   duplicate the genially first.
 
-If `open` without a deck answers `NO_DECK`, this connector can't open a genially before its deck yet: say so and
-stop, and never send a deck for a genially you could not read.
+If `open` without a deck answers `NO_DECK`, this connector can't open a genially before its deck yet: go on with
+a browser of your own when you have one (the skill, "Changing an existing genially"); with none, say so and stop, and never send a deck for a genially you could not read.
 
 ## The deck, in parts
 
@@ -115,8 +115,7 @@ a lost context), read it before writing or fixing a slide.
 
 ## The flow
 
-It replaces steps 6 to 13 of the skill. Steps 1 to 5 are the same, with the deck sent with `put` instead of written
-to a file.
+These are steps 6 to 13 of the skill, with what each answer means; the deck (step 5) is the section above.
 
 1. **Open.** `genially_studio_browser` with `action: 'open'`, the `geniallyId` and the `surfaceVersion` (the first
    line of the code block of `DECK_API.md`). There is no link to open and nothing to paste. It answers with the deck's
@@ -135,19 +134,25 @@ to a file.
    some, also take a shot of two or three slides it didn't touch, to see that the new ones still match them.
 4. **Fix and build again**, with `patch`, until the log has no `error` and the review's `errors` are gone (or you can
    say why one is left on purpose).
-5. **Save.** `action: 'save'`. Save after every build that came out right, not only at the end: see "When the
+5. **Save.** `action: 'save'`, as soon as a build is right (its log has no `error`, its review has no errors left and
+   the pictures of the slides it drew look right), not only at the end. `save: true` on a build saves it as it
+   ends: for a rebuild you expect to settle a slide, not while you are still fixing what you saw. See "When the
    browser goes" below.
 6. **Play it.** `tour` plays one slide of the saved genially as a person would (it opens its windows, hovers its
    tooltips, turns its cards, answers its questions) and says what it found, with pictures. `interact` clicks, hovers
    or presses keys where you say. Both play what was saved: they refuse (`SAVE_FIRST`) while something is not. Tour
    every slide that has something to open, and the cover and the end.
    - A step of the tour with `settled: false` was pictured while its window or tooltip was still coming in: look at
-     it again with `interact` and a `waitMs`.
+     it again with `interact` and a `waitMs`. Do the same for a window pictured blank or half drawn with
+     `settled: true` (seen on 7 Dec 2026): its content has an entrance of its own. A click made while the slide's
+     entrances still run misses: put a hover with a `waitMs` of about 3000 before it.
    - **A tooltip on a native button shows at the slide's top-left corner in these pictures**, not by its button.
      That is how the cloud browser's view places it, not how the genially is: in the user's own browser it sits by
      the button. Check that it shows and reads well, and leave it on the button: don't move it to a text or a shape
      for this (a chat did, on 19 Nov 2026, and redrew every "+" button for nothing).
-   - The tour doesn't play a question whose answers are put in order: it lists it under `byHand`. Say in the report
+   - The tour doesn't play a question whose answers are put in order, nor a widget of the Components panel (a wheel,
+     a word search): it lists them under `byHand`. A widget is not yours to play; one `interact` click that shows
+     it answers is enough. Say in the report
      that it was not played.
    - A video shows its first frame, black with its play button, in every picture: that is not a failure. Like sound,
      it can't be checked from here: say so.
@@ -194,7 +199,8 @@ deleting a slide a build lists in `others` (slides with content that the deck do
 slide you renamed or removed left behind, once the user agrees; never a slide of a genially the user already had. A script counts as a change: save after it.
 
 `interact` takes its positions in the pixels of the pictures `tour` and `interact` send (the slide as shown, about
-1024 wide), not in the genially's own size.
+1024 wide), not in the genially's own size, nor in the pixels of a `shot` or a build's picture, which are wider
+(about 1392).
 
 ## When the browser goes
 
@@ -204,7 +210,8 @@ that were saved have content and this open has not drawn them, so the build stop
 still making the genially (nobody has changed it by hand), pass them all in `redraw`. Nothing of the deck is lost. The same when a save says someone else
 changed the genially.
 
-So: save after each good build, and don't leave a build unsaved while you wait for the user.
+So: save as soon as a build is right, and never leave one that is right unsaved while you wait for the user or for
+an asset.
 
 | `problem.code` | What happened | What to do |
 |---|---|---|
@@ -217,7 +224,7 @@ So: save after each good build, and don't leave a build unsaved while you wait f
 | `STALE_OP`, `REOPENED` | The genially was opened again meanwhile | Call it again: it works on the new open |
 | `BUILD_TOUCHED_OTHER_SLIDES` | A build changed a slide it didn't name, or the genially as a whole | Nothing was saved and the editor was closed. Fix the deck so each slide draws only itself, `open` again and `build` |
 | `BUILD_NOT_VERIFIED` | A build broke or did not end in time, so what it did could not be checked | The editor was closed without saving. `open` again and `build`, fewer slides at a time if it ran out of time |
-| `EDITOR_SAVES_BY_ITSELF` | The editor can't hold a build until it is checked | Nothing to fix from here: tell the user the cloud browser can't build right now, and `close` |
+| `EDITOR_SAVES_BY_ITSELF` | The editor can't hold a build until it is checked | Nothing to fix from here: `close`, and go on with a browser of your own (the skill, "With a browser of your own"); with none, tell the user the cloud browser can't build right now |
 | `BUILD_NOT_GUARDED` | A build ran without confirming it touched only the slides it names | Nothing of that open can be saved (`save` is refused): `open` again (the genially is as it was last saved), then `build` |
-| `CLOUD_BROWSER_LIMIT` | The person used up their day of the cloud browser | `save`, then `close` (both still work); tell them it can go on tomorrow, or in a browser of their own |
-| `CLOUD_BROWSER_UNAVAILABLE` | There is no cloud browser here | A browser of your own is needed |
+| `CLOUD_BROWSER_LIMIT` | The person used up their day of the cloud browser | `save`, then `close` (both still work); with a browser of your own, ask them whether to go on there now or tomorrow in the cloud (the skill, "With a browser of your own"); with none, tell them it can go on tomorrow |
+| `CLOUD_BROWSER_UNAVAILABLE` | There is no cloud browser here | Go on with a browser of your own (the skill, "With a browser of your own"); with none, tell the user and stop |

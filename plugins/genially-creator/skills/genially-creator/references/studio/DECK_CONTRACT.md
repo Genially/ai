@@ -116,7 +116,8 @@ template literals, and `requestAnimationFrame` (to wait for a paint before measu
 
 ## 4. Sending a deck
 
-There is nothing to run before sending it. `genially_creation_manage` (`action: 'open'`) checks it: its syntax,
+There is nothing to run before sending it. The server checks it (in the cloud, on every write of a part and on
+`open`; in a browser of your own, `genially_creation_manage` with `action: 'open'`): its syntax,
 nothing of section 3, and that every asset id it names is ready in the asset request. What fails comes back with its
 line; fix that and open it again.
 
