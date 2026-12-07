@@ -204,7 +204,10 @@ Seen on 2 Nov 2026 (Claude × Genially Studio, local editor and view):
   least 360 wide, or fewer words, and look at it in the preview.
 - **Wheel**: since 5 Dec 2026 it is another widget (`options`, not `segments`): an option is a text, a colour and an
   optional picture, and it has no action on win and no sound. It writes each option's text in the colour that reads
-  on its segment, and it can also show as a list or as cards (`view`). For something to happen when an option wins,
+  on its segment, and it can also show as a list or as cards (`view`). A long word breaks in two lines on its
+  segment ("Condensació / n" with four options and a wide font, 7 Dec 2026), a bigger wheel doesn't help since the
+  text grows with it, and the review doesn't see it: give it a condensed font (`fontFamily`) or shorter words, and
+  look at its picture. For something to happen when an option wins,
   use an AI Builder piece.
 
 Seen on 3 Dec 2026 (production editor):

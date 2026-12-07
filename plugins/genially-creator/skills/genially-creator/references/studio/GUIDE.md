@@ -10,7 +10,8 @@ Find it out as a conversation, a couple of questions at a time, not a form: what
 presentation, lesson, escape room, game, dossier), who it is for, what it is for (what the audience should know or do
 at the end), the tone, the language, the duration and the graphic style: offer two or three styles that suit it, or
 ask for a reference (an image, a brand, a genially, a few words). What they leave open, propose and say what you
-propose. Check early that there is a browser you can drive (§6): without one, say so before anything else.
+propose. Check early that it can be built (§6): the connector has its cloud browser, or there is a browser you can drive. With
+neither, say so before anything else.
 
 - **At most two questions per message**, each with concrete options and the one you would pick, and a line on what
   comes next.
@@ -289,9 +290,11 @@ Once every asset is ready, write the deck from the plan, with the ids of the req
 picture, which the job's result gives. The contract gives its shape and its rules; `DECK_API.md`, what it may call;
 WIDGETS.md, the fields of each Components panel widget.
 
-It runs in the user's browser, in the Genially editor, which you drive with the browser's JavaScript tool (the
-built-in browser of the desktop app you run in, or Chrome through that app's extension). Without one, a genially can't
-be built: say so before generating anything.
+By default it runs in Genially's cloud browser: the deck is sent to the server in parts and built there, as
+`CLOUD.md` says, and the four steps below are not used. They are the fallback, for the cases the skill names: the
+deck runs in a browser of your own, in the Genially editor, which you drive with the browser's JavaScript tool (the
+built-in browser of the desktop app you run in, or Chrome through that app's extension). With neither, a genially
+can't be built: say so before generating anything.
 
 1. **Open it.** `genially_creation_manage` with `action: 'open'`, the genially, the whole deck and the
    `surfaceVersion` on the first line of the code block of `DECK_API.md`. It checks the deck; fix what it reports and open again. Otherwise it returns a
@@ -312,10 +315,11 @@ be built: say so before generating anything.
 
 ## 7. Reviewing what was built
 
-After the deck runs, read its log and what `gsReview()` finds (entrances, overlaps, contrast, window layout, content slides with nothing to
-discover, too many words in view, audio players), then
-open the editor's preview (`await gsPreview(slideId)`, `gsPreview.go(id)`) and look at a screenshot of every slide
-and every window, opened by clicking its trigger, as the person who will use it would:
+After the deck runs, read its log and what the review finds (entrances, overlaps, contrast, window layout, content slides with nothing to
+discover, too many words in view, audio players), then look at a picture of every slide and every window, opened
+by clicking its trigger, as the person who will use it would. In the cloud the review comes with every build and
+the pictures are asked for as `CLOUD.md` says; in a browser of your own, run `gsReview()` and open the editor's
+preview (`await gsPreview(slideId)`, `gsPreview.go(id)`). Look for:
 
 - a text cut off, running past its box, too close to an edge or hard to read on what is behind it;
 - a window whose title touches the close button, or a close button lost on the box's colour;
@@ -323,13 +327,15 @@ and every window, opened by clicking its trigger, as the person who will use it 
 - two slides that look alike, or a slide that doesn't follow its composition in the plan;
 - anything on a slide the plan doesn't have, or something the plan has that is missing.
 
-Fix the deck and rebuild only the slides that changed: paste it again and `await gsDeck.run({ only: ['Name'] })`.
+Fix the deck and rebuild only the slides that changed (in a browser of your own: paste it again and
+`await gsDeck.run({ only: ['Name'] })`).
 The slide keeps its id, so the links to it still work. Screenshots don't show entrances, sounds or what a piece does when
 played: say so in the report rather than guess.
 
 ## 8. Saving and the report
 
-When every slide passes, `await gsSave()`; on a conflict, stop and tell the user. Then `genially_creation_manage`
+When every slide passes, save; on a conflict, stop and tell the user. In the cloud, closing the browser reports the
+run (`CLOUD.md`). In a browser of your own: `await gsSave()`, then `genially_creation_manage`
 with `action: 'report'`, the `runId` and, from `gsDeck.result()`, its `state`, `log`, `slides` and `runtimeCommit`.
 A `done` report asks for the genially's thumbnail from what was saved, so it goes after the last save; its `thumbnail`
 says whether it was asked for.
@@ -338,5 +344,5 @@ Then tell the user, with Genially's voice, what their genially has (slides, piec
 checked and how ("I opened the 8 windows and checked that each piece loads"), that the pieces are handed over as the
 AI Builder made them and are theirs to try before sharing, what you couldn't (a sound you
 can't hear: "press play on the cover to hear it"), and the link to open it (the `editorUrl`, never the `openUrl`).
-Offer the next step ("Shall I publish it, or would you like to give it the final touch first?"); don't publish unless they ask
-for it.
+Don't publish and don't offer to: it isn't supported from here. If they ask, they publish it themselves from the
+editor.

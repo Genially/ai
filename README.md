@@ -12,7 +12,8 @@ This repository holds plugins that let AI agents work with Genially. Each plugin
 
 - A Genially account with AI credits.
 - The Genially connector (`https://mcp.genially.com/mcp`) comes with the plugin. You sign in to Genially when you install the plugin or the first time the agent uses it, depending on the app. If you already have the Genially connector, the plugin uses the same one.
-- A browser the agent controls, where the app has one: in Claude, the built-in browser of the desktop app or Claude in Chrome; in Codex, the browser of the Codex app or its Chrome extension. Where there is none (a chat on the web or on a phone, a terminal alone), Genially's cloud browser builds a new genially through the connector, where your account has it. Changing a genially you already have still needs a browser.
+- Nothing else: it builds in Genially's cloud browser, through the connector, in every app (a chat on the web or on a phone too). It makes new geniallys and changes the ones you already have. While it builds, don't change that genially in your own editor.
+- A browser the agent controls is only the fallback, for an account that hasn't the cloud browser yet, a day it can't be used, or when you ask to watch your genially being built: in Claude, the built-in browser of the desktop app or Claude in Chrome; in Codex, the browser of the Codex app or its Chrome extension.
 
 See [plugins/genially-creator/README.md](plugins/genially-creator/README.md) for how the plugin works.
 
