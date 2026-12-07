@@ -93,7 +93,7 @@
         }
       },
       "publication": {
-        "release_notes": "Builds complete, interactive geniallys (presentations, lessons, escape rooms, games) in the Genially editor from a topic and a style, with AI pictures, videos, sound effects, voiceovers and AI Builder pieces. The user approves the cost in AI credits before anything is generated. New: a video can play by itself, in a loop and without sound or player bar, set from the chat; and a chat with no browser builds in Genially's cloud browser, now with two geniallys at once."
+        "release_notes": "Builds complete, interactive geniallys (presentations, lessons, escape rooms, games) in the Genially editor from a topic and a style, with AI pictures, videos, sound effects, voiceovers and AI Builder pieces. The user approves the cost in AI credits before anything is generated. New: the ready-made components it places (timers, carousels, word games, the spin wheel) follow the editor's current Components panel, each with its variants by name."
       }
     }
   }
