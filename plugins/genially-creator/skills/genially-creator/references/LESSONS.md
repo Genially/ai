@@ -202,7 +202,10 @@ Seen on 2 Nov 2026 (Claude × Genially Studio, local editor and view):
   (`getItem(id).size`) before centring it or placing what goes next to it.
 - **Word search**: at 280-300 wide it cuts its tenth row, in the view too, with or without its word list. Give it at
   least 360 wide, or fewer words, and look at it in the preview.
-- **Wheel**: segments keep the library's photos unless each one's `segmentImage` is set (`''` for none).
+- **Wheel**: since 5 Dec 2026 it is another widget (`options`, not `segments`): an option is a text, a colour and an
+  optional picture, and it has no action on win and no sound. It writes each option's text in the colour that reads
+  on its segment, and it can also show as a list or as cards (`view`). For something to happen when an option wins,
+  use an AI Builder piece.
 
 Seen on 3 Dec 2026 (production editor):
 

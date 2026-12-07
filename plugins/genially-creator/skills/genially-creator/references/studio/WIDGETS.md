@@ -12,7 +12,7 @@ A component keeps the proportions of its default content, and what doesn't fit i
 - timeAndNavigation: timer, stopwatch, countdownToDate (no config), navigationMenu, progressBar, index (Smart Index)
 - tools: calculator (Advanced Calculator), qrGenerator (QR Code Generator), scoreboard (Score Counter Widget), calendar (Interactive Monthly Calendar), rating (Rating), noteWall (Interactive Sticky Notes Board), postIt (Interactive Sticky Note)
 - textsWithEffect: roller (Pro Text Animations), circularShape (Custom Shaped Text), wavyShape (Custom Shaped Text), wordCloud (Interactive Word Cloud), dialog (Speech Bubble Generator)
-- games: dice (no config), coin (no config), randomize (no config), wheel (Interactive Roulette), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
+- games: dice (no config), coin (no config), randomize (no config), wheel (Spin wheel), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
 - chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Percentage Fill Widget), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram)
 
 ## list
@@ -1413,31 +1413,27 @@ No config: it goes in as it comes (its settings are on a group, which a deck can
 
 ## wheel
 
-### Interactive Roulette (@saruman/imageLabelWheel)
+### Spin wheel (@designteam/randomPicker)
 
-- centerLabel: textInput (Core Text); default "¡GIRA!", up to 10 characters, only when showCore == true
-- centerImage: image (Core Image); optional, only when showCore == true
-- coreImageOpacity: textInput (Core Image Opacity (%)); default "100", only when showCore == true
-- segments: list (Segment); min 2, max 20
-- segments[].questionText: textInput (Label); default "PREMIO", up to 60 characters
-- segments[].color: colorInput (Background Color); default "#6C29FF"
-- segments[].textColor: colorInput (Text Color); default "#FFFFFF"
-- segments[].segmentImage: image (Image (Optional)); optional
-- segments[].imageOpacity: textInput (Image Opacity (%)); default "100"
-- segments[].segmentAction: action (Action on Win); optional
-- soundEnabled: switch (Sound on Spin); default true
-- allowRepeats: switch (Allow Repeats); default true
-- showCore: switch (Show Core); default true
-- coreSize: 'small' | 'medium' | 'large' (Core Size); default "medium", only when showCore == true
-- centerFontFamily: fontFamily (Core Font); default "Unbounded", only when showCore == true
-- coreBackgroundColor: colorInput (Core Background Color); default "#6C29FF", only when showCore == true
-- coreTextColor: colorInput (Core Text Color); default "#FFFFFF", only when showCore == true
-- labelSize: 'small' | 'medium' | 'large' (Segment Font Size); default "medium"
-- labelFontFamily: fontFamily (Segment Font); default "DM Sans"
-- separatorLineColor: colorInput (Separator Line Color); default "#121212"
-- separatorLineThickness: textInput (Separator Line Thickness (px)); default "2"
-- pointerColor: colorInput (Pointer Color); default "#6C29FF"
-- pointerSize: textInput (Pointer Size (px)); default "40"
+- options: list (Options); min 0, max 60
+- options[].text: textInput (Text); default "", up to 120 characters
+- options[].image: image (Image (optional)); optional
+- options[].color: colorInput (Segment colour); default "#5B6CFF"
+- resultLabel: textInput (Result card label); default "Selected", up to 40 characters
+- hintText: textInput (Hint text); default "Click to pick", up to 60 characters
+- exhaustedText: textInput (Message when all options are used); default "All options have been picked", up to 80 characters
+- resetButtonText: textInput (Reset button text); default "Reset", up to 30 characters
+- allowRepeats: switch (Allow repeats); default false
+- showHistory: switch (Show history); default true
+- view: 'wheel' | 'vertical' | 'cards' (View); default "wheel"
+- fontFamily: fontFamily (Font); default "KoHo"
+- cardBackImage: image (Card back pattern)
+- pointerColor: colorInput (Wheel pointer and selection band); default "#1A1D24"
+- hubColor: colorInput (Wheel centre); default "#FFFFFF"
+- resultCardColor: colorInput (Result card background); default "#FFFFFF"
+- resultTextColor: colorInput (Result card text); default "#1A1D24"
+- controlColor: colorInput (Reset button and history); default "#5B6CFF"
+- messageTextColor: colorInput (Hint and message text); default "#1A1D24"
 
 ## magicBall
 
