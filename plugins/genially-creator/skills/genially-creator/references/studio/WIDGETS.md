@@ -13,7 +13,7 @@ A component keeps the proportions of its default content, and what doesn't fit i
 - tools: calculator (Advanced Calculator), qrGenerator (QR Code Generator), scoreboard (Score Counter Widget), calendar (Interactive Monthly Calendar), rating (Rating), noteWall (Interactive Sticky Notes Board), postIt (Interactive Sticky Note)
 - textsWithEffect: roller (Pro Text Animations), circularShape (Custom Shaped Text), wavyShape (Custom Shaped Text), wordCloud (Interactive Word Cloud), dialog (Speech Bubble Generator)
 - games: dice (no config), coin (no config), randomize (no config), wheel (Spin wheel), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
-- chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Percentage Fill Widget), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram)
+- chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Percentage Fill Widget), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram), mindmap (Mind map)
 
 ## list
 
@@ -1621,3 +1621,28 @@ No config: it goes in as it comes (its settings are on a group, which a deck can
 - layerTitleColor: colorInput (Title Color); default "#FFFFFF"
 - layerDescriptionFont: fontFamily (Subtitle Font); default "DM Sans"
 - layerDescriptionColor: colorInput (Subtitle Color); default "#FFFFFF"
+
+## mindmap
+
+### Mind map (@designteam/mindMap)
+
+- exampleCenterText: textInput (Central idea); default "City of the future", up to 80 characters
+- mainBranches: list (Main branches); min 1, max 6
+- mainBranches[].branchText: textInput (Branch name); default "", up to 80 characters
+- mainBranches[].startsFolded: switch (Starts folded); default false
+- subNodes: list (Sub-ideas and details); min 0, max 100
+- subNodes[].nodeText: textInput (Idea text); default "", up to 80 characters
+- subNodes[].parentBranch: 'branch1' | 'branch2' | 'branch3' | 'branch4' | 'branch5' | 'branch6' (Assign to branch); default "branch1"
+- subNodes[].parentNodeText: textInput (Hangs from (optional)); default "", up to 80 characters
+- subNodes[].startsFolded: switch (Starts folded); default false
+- fontFamily: fontFamily (Font); default "Space Grotesk"
+- backgroundColor: colorInput (Canvas background); default "#F6F4EF"
+- textColor: colorInput (Main text); default "#111111"
+- centerNodeColor: colorInput (Central node); default "#111111"
+- centerNodeTextColor: colorInput (Central node text); default "#FFFFFF"
+- branchColor1: colorInput (1st branch); default "#6B3BFF"
+- branchColor2: colorInput (2nd branch); default "#FF5A4E"
+- branchColor3: colorInput (3rd branch); default "#B8E62E"
+- branchColor4: colorInput (4th branch); default "#1F4BFF"
+- branchColor5: colorInput (5th branch); default "#FFB020"
+- branchColor6: colorInput (6th branch); default "#12C2A8"
