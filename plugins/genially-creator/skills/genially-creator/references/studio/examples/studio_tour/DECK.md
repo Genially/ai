@@ -1,7 +1,7 @@
 # The reference deck: studio_tour
 
-genially-creator's reference deck, a 10-slide product tour. The code block is the whole `deck.js`; the pictures,
-audios and pieces it uses are those [assets.json](assets.json) requests.
+genially-creator's reference deck, a 10-slide product tour. The code block is the whole `deck.js`; the pictures
+and pieces it uses are those [assets.json](assets.json) requests, and its sounds come from the editor's library.
 
 ```js
 // «Genially Studio: from one sentence to endless experiences» — a product tour, the reference deck. Canvas 1200x675.
@@ -18,11 +18,11 @@ audios and pieces it uses are those [assets.json](assets.json) requests.
 // - Windows from one helper, laid out from the box gsPopup measured: title and text centred as one block, from their
 //   painted heights. A native question in a window gets the window's height for three answers.
 // - The editor's own pieces: native flip cards (gsFlipCards), a library widget (gsWidget) and library music
-//   (gsLibrarySound), with no credits. Music and the voiceover on native buttons with a sound (play and pause).
+//   and sounds (gsLibrarySound), with no credits. Music on a native button with a sound (play and pause).
 // - An AI Builder piece at the size its request gave it, going on from its own "Continue" button, with the
-//   request's sounds on its success and error actions.
+//   library's sounds on its success and error actions.
 // - A phone made of native layers: gsReveal shows each screen on a click, with gsSound and gsEffect on the same
-//   clicks. Tooltips on grouped tags; a voiceover player next to its label.
+//   clicks. Tooltips on grouped tags.
 window.AG = (() => {
   const api = window.geniallyAPI;
   const C = {
@@ -34,7 +34,11 @@ window.AG = (() => {
     cover: 'img_cvrnight', chat: 'img_chatgen', talk: 'img_steptalk', plan: 'img_stepplan', make: 'img_stepmake',
     build: 'img_stepbuild', end: 'img_endsky',
   };
-  const SND = { voice: 'aud_introvo', ding: 'aud_dingnt', tap: 'aud_taptap', chime: 'aud_chimes', buzz: 'aud_buzzer', whoosh: 'aud_whoosh' };
+  // Sound is never generated: the editor's library has these, by what they are, with no credits. sounds() gives
+  // each one's URL (gsLibrarySound), for a slide to take once.
+  const SND = { ding: 'notification', tap: 'click', chime: 'success', buzz: 'error', whoosh: 'whoosh' };
+  const sounds = async () => Object.fromEntries(await Promise.all(Object.entries(SND).map(
+    async ([name, query]) => [name, (await gsLibrarySound(query, { maxSeconds: 3 })).url])));
   const PIECE = { food: 'aib_fdchain7k' };
   const TITLE = 'Poppins', BODY = 'Inter';
 
@@ -112,14 +116,10 @@ window.AG = (() => {
     head(s, 'It all starts here', 'It all starts with a sentence');
     T(s, [60, 140, 300, 24], 'You', { size: 14, bold: true, color: C.soft, fx: 'fade-in', delay: 0.1 });
     await box(s, [60, 168, 480, 150], C.violet, { delay: 0.1 }, 24);
-    T(s, [88, 190, 424, 160], '“Make me a lesson about the solar system for 9-year-olds, with narration and a final quiz.”', { size: 22, font: TITLE, color: C.white, fx: 'fade-in', delay: 0.1 });
+    T(s, [88, 190, 424, 160], '“Make me a lesson about the solar system for 9-year-olds, with a drag-and-drop and a final quiz.”', { size: 22, font: TITLE, color: C.white, fx: 'fade-in', delay: 0.1 });
     B(s, [60, 346, 480, 90], 'That becomes a whole genially: script, pictures, sound, games, and the build in the editor.', { size: 18, color: C.soft });
-    // The voiceover of the request on a button too: play and pause.
-    const vo = await gsButton(s, [60, 450, 240, 56], '▶  Listen to the idea', BTN(C.card2, C.white, { showBorder: true, borderColor: C.violet }),
-      { sound: SND.voice, name: 'Voiceover', playMode: 'playPause' });
-    gsAnimate(vo, 'fade-in', { delay: 0.5 });
     await L.P(s, IMG.chat, [600, 130, 540, 360], 'img-rounded-square', { fx: 'scale-in-center', delay: 0.4 });
-    const chips = [['🪐', '8 planets'], ['🎧', 'Narration'], ['🖼', 'Pictures'], ['❓', 'Final quiz']];
+    const chips = [['🪐', '8 planets'], ['🧩', 'Drag and drop'], ['🖼', 'Pictures'], ['❓', 'Final quiz']];
     for (const [k, [e, label]] of chips.entries()) {
       const x = 600 + k * 137, d = 0.6 + k * 0.12;
       await box(s, [x, 510, 128, 76], C.card, { delay: d }, 16);
@@ -137,7 +137,7 @@ window.AG = (() => {
     const steps = [
       [IMG.talk, '1 · Talk', 'You say what you need.', 'Your assistant asks the right questions: topic, audience, goal, tone, length and style.'],
       [IMG.plan, '2 · Plan', 'A script you approve.', 'It writes the outline and every text, checks the facts, and decides where pieces and sound go.'],
-      [IMG.make, '3 · Create', 'Pictures, sound, pieces.', 'It makes pictures, video, voice, effects and AI Builder pieces, after showing you the price.'],
+      [IMG.make, '3 · Create', 'Pictures, sound, pieces.', 'It makes pictures, video and AI Builder pieces, after showing you the price, and adds sounds from the library.'],
       [IMG.build, '4 · Build', 'Built and reviewed.', 'It builds the genially in the editor, plays it in the preview and fixes what looks wrong.'],
     ];
     for (const [k, [img, title, front, back]] of steps.entries()) {
@@ -151,6 +151,7 @@ window.AG = (() => {
 
   // ---------- 4. One prompt, one piece: AI Builder ----------
   add('One prompt, one piece', async () => {
+    const S = await sounds();
     const s = L.slide('One prompt, one piece', C.night);
     await glow(s, C.mint, C.violet);
     KICK(s, [40, 34, 400, 22], 'AI Builder · Science, kids');
@@ -169,12 +170,13 @@ window.AG = (() => {
     const tag = api.groupItems([tagBox, tagText]);
     gsAnimate(tag, 'fade-in', { delay: 0.55 });
     gsTooltip(tag, 'AI Builder', 'Interactive pieces written from a description in plain words: what the piece does, for whom, and how it ends.', TIP);
-    // At the size the request gave it; it goes on from its own "Continue" button, with the request's sounds.
-    await gsAIBuilder(s, PIECE.food, [460, 130, 700, 500], { goTo: 'nextPage', sounds: { 'success|win|correct': SND.chime, 'error|wrong|fail': SND.buzz } });
+    // At the size the request gave it; it goes on from its own "Continue" button, with the library's sounds.
+    await gsAIBuilder(s, PIECE.food, [460, 130, 700, 500], { goTo: 'nextPage', sounds: { 'success|win|correct': S.chime, 'error|wrong|fail': S.buzz } });
   });
 
   // ---------- 5. In your pocket: a phone of native layers ----------
   add('In your pocket', async () => {
+    const S = await sounds();
     const s = L.slide('In your pocket', C.night);
     await glow(s, C.mint, C.coral);
     KICK(s, [60, 60, 600, 22], 'Sound effects');
@@ -187,7 +189,7 @@ window.AG = (() => {
       T(s, [60, y + 9, 44, 26], n, { size: 18, font: TITLE, bold: true, align: 'center', color: k === 0 ? C.white : C.night, fx: 'fade-in', delay: d });
       T(s, [122, y + 9, 420, 28], t, { size: 19, fx: 'fade-in', delay: d });
     }
-    const send = await gsButton(s, [60, 496, 260, 60], '📲  Send to the phone', BTN(), { sound: SND.ding, name: 'Notification' });
+    const send = await gsButton(s, [60, 496, 260, 60], '📲  Send to the phone', BTN(), { sound: S.ding, name: 'Notification' });
     gsAnimate(send, 'fade-in', { delay: 0.9 });
 
     // The phone: body, screen and lock screen.
@@ -214,7 +216,7 @@ window.AG = (() => {
       quiz.push(answers[a]);
     }
     gsReveal(notif, quiz, { mode: 'show' });
-    gsSound(notif, SND.tap, { name: 'Tap' });
+    gsSound(notif, S.tap, { name: 'Tap' });
 
     // Wrong: a toast at the bottom, the answers stay. Right: the success screen covers everything.
     const tb = await L.S(s, L.rrect(228, 52, 14), [sx + 24, sy + 430, 228, 52], C.coral);
@@ -222,7 +224,7 @@ window.AG = (() => {
     const toast = api.groupItems([tb, tt]);
     for (const a of ['Venus', 'Jupiter']) {
       gsReveal(answers[a], toast, { mode: 'show' });
-      gsSound(answers[a], SND.buzz, { name: 'Wrong answer' });
+      gsSound(answers[a], S.buzz, { name: 'Wrong answer' });
     }
     const right = [await L.S(s, L.rrect(sw, sh, 36), [sx, sy, sw, sh], C.mint)];
     right.push(T(s, [sx, sy + 90, sw, 80], '🎉', { size: 60, align: 'center' }));
@@ -231,12 +233,12 @@ window.AG = (() => {
     const share = await gsButton(s, [sx + 48, sy + 360, 180, 54], 'Share  ↗', BTN(C.night, C.white));
     right.push(share);
     gsReveal(answers.Mars, right, { mode: 'show' });
-    gsSound(answers.Mars, SND.chime, { name: 'Right answer' });
+    gsSound(answers.Mars, S.chime, { name: 'Right answer' });
     gsEffect(answers.Mars, 'confetti');
     const sb = await L.S(s, L.rrect(228, 52, 14), [sx + 24, sy + 450, 228, 52], C.night);
     const st = T(s, [sx + 24, sy + 464, 228, 24], 'Sent to your class ✓', { size: 15, bold: true, align: 'center', color: C.white });
     gsReveal(share, api.groupItems([sb, st]), { mode: 'show' });
-    gsSound(share, SND.whoosh, { name: 'Share' });
+    gsSound(share, S.whoosh, { name: 'Share' });
   });
 
   // ---------- 6. A widget of the library ----------
@@ -275,9 +277,9 @@ window.AG = (() => {
       answerTexts: ['True', 'False'], settings: { buttonText: 'Check' },
       feedback: { correct: 'True: texts, shapes, buttons, windows and questions, all editable.', incorrect: "It's true: it's all real, editable Genially content." } }],
     ['What can it generate?', { type: 'multipleChoice', question: 'Which of these can it generate for your genially?',
-      answers: [{ text: 'Pictures and sound effects', correct: true }, { text: 'Voiceovers', correct: true }, 'A printed poster'],
+      answers: [{ text: 'Pictures', correct: true }, { text: 'Interactive pieces', correct: true }, 'A printed poster'],
       settings: { randomOrder: false, buttonText: 'Check' },
-      feedback: { correct: 'Right: pictures, voice and sound, all inside your genially.', incorrect: 'Pictures, voiceovers and sound effects, yes. Printing, no.' } }],
+      feedback: { correct: 'Right: pictures and interactive pieces, all inside your genially.', incorrect: 'Pictures and interactive pieces, yes. Printing, no.' } }],
   ];
   add('Quick quiz', async () => {
     const s = L.slide('Quick quiz', C.night);
@@ -341,7 +343,7 @@ window.AG = (() => {
   // ---------- 9. Cards that open windows ----------
   const PROFILES = [
     ['🍎', 'Teaching', 'Lessons, escape rooms and quizzes.', C.mint,
-      '“Make me a 10-slide lesson on photosynthesis for 12-year-olds, with a drag-and-drop and a final quiz.”\n“Turn my unit on the Romans into an escape room with three locks.”\n“Add an English voiceover to each slide of my genially.”'],
+      '“Make me a 10-slide lesson on photosynthesis for 12-year-olds, with a drag-and-drop and a final quiz.”\n“Turn my unit on the Romans into an escape room with three locks.”\n“Add a short quiz at the end of each section of my genially.”'],
     ['🎓', 'Training', 'Onboarding, compliance and practice.', C.violet,
       '“Build an onboarding course for new hires in 4 sections, with a quiz after each one.”\n“Make a phishing simulation for our team, in our company colours.”\n“Turn this policy PDF into an interactive guide with windows for the details.”'],
     ['📣', 'Marketing', 'Configurators, brochures and quizzes.', C.coral,

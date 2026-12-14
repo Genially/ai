@@ -17,7 +17,7 @@ The Genially MCP tools take it and answer it:
 
 `geniallyId` is a genially the user can edit; the credits are its team's.
 
-Every picture and audio of a genially is an asset of it, generated or uploaded, and the deck names it by its id. The
+Every picture and audio of a genially is an asset of it (a picture generated or uploaded, an audio uploaded), and the deck names it by its id. The
 deck never links a file from another site: `open` refuses a deck with a picture or an audio from a URL outside Genially,
 and the runtime throws on one. A file the user gives as a link is uploaded with `from_url` first.
 
@@ -34,10 +34,7 @@ and the runtime throws on one. A file the user gives as a link is uploaded with 
   "videos": [
     { "id": "vid_r1v3r0", "prompt": "a drop falls from a leaf into the river, the camera slowly moves closer, morning light…", "seconds": 5, "aspectRatio": "16:9" }
   ],
-  "audios": [
-    { "id": "aud_k3m9qz", "kind": "sound_effect", "prompt": "a single wooden door knock", "seconds": 2 },
-    { "id": "aud_p2v8nd", "kind": "speech", "text": "Hi, I'm Drip. Will you help me get back to the sea?", "voice": "young_female" }
-  ]
+  "audios": []
 }
 ```
 
@@ -58,22 +55,9 @@ and the runtime throws on one. A file the user gives as a link is uploaded with 
   - `transparent`: no background. Defaults to true for a character or an object, false for the rest.
   - `consistentWith`: the id of a finished image of this genially (generated in an earlier request, or uploaded)
     whose subject this one repeats, the same character in another pose: the image model is shown that picture.
-- **`audios`**, sound effects and voiceovers, each one with (music is never generated: it comes from the
-  editor's library with `gsLibrarySound`, or it is a track of the user's, uploaded):
-  - `id` (required): made up at random like an image's, `aud_` and 6 to 12 letters or digits. Unique among every
-    asset of the request, and kept when the audio is regenerated.
-  - `kind` (required): `sound_effect` (a door, a bell, a cheer) or `speech` (a voiceover).
-  - A sound effect: `prompt` (required, 1 to 1000 characters), what it sounds like. The style is not added to it.
-    And `seconds` (required): its length, 0.5 to 22, charged by the started second.
-  - A voiceover: `text` (required, 1 to 2000 characters), exactly what is said, in the language it is said in (any:
-    the voice speaks the language of its text; punctuation sets the pauses), and `voice` (required), one of
-    `narrator_female`, `narrator_male` (calm, for telling), `teacher_female`, `teacher_male` (clear, for explaining),
-    `young_female`, `young_male` (lively), `elder_male` (warm, older), `host_female`, `host_male` (energetic, for
-    games), `character_epic` (deep, dramatic), `narrator_female_en`, `narrator_male_en` (English accent). It is
-    charged as text to speech, by its characters (5 credits plus 20 per 100 characters), and has no length to ask
-    for. Tell the user its text and the kind of voice before generating it.
-
-  The deck places them from `window.__audios` with `gsAudio` (a player) or `gsSound` (on click).
+- **No `audios`**: sound is never generated, neither sound effects nor music nor voiceovers. A sound comes from
+  the editor's library (`gsLibrarySound`, no credits) or is a file of the user's, uploaded with
+  `genially_assets_upload` (a narration is the user's own recording). `audios` goes as an empty list.
 - **`aibuilder`**: AI Builder pieces, up to 6, each one:
   - `id` (required): made up at random like an image's, `aib_` and 6 to 12 letters or digits, unique in the request
     (`open` names a missing id of the deck by these prefixes: `img_`, `vid_`, `aud_`, `snd_`, `sfx_`, `mus_`, `aib_`);
@@ -186,11 +170,10 @@ The same `id` sent again in another request is the same picture:
   charged again;
 - being generated with something else: the whole request is refused with `IMAGE_PENDING`; wait for its job.
 
-An audio follows the same rules with its kind, prompt and length (a voiceover, its text and voice), and one being
-generated with something else refuses the request with `AUDIO_PENDING`; a video, with its prompt, length, aspect
+A video follows the same rules with its prompt, length, aspect
 ratio and resolution (`VIDEO_PENDING`); an AI Builder piece, with its prompt and size (`AI_BUILDER_PENDING`).
 
-An `id` keeps its kind: sent again as another kind (an image's id for a sound effect, a sound effect's for a voiceover),
+An `id` keeps its kind: sent again as another kind (an image's id for a video, a video's for an AI Builder piece),
 the whole request is refused with `ASSET_KIND_CHANGED` and nothing is generated. Give the new asset an id of its own.
 
 ## The estimate
@@ -199,15 +182,12 @@ Before generating, the request is priced with the same input. The answer:
 
 ```json
 {
-  "credits": 2172,
+  "credits": 2087,
   "images": [
     { "id": "img_r7c2kq", "action": "generate", "credits": 530 },
     { "id": "img_9xm4ta", "action": "generate", "credits": 557 }
   ],
-  "audios": [
-    { "id": "aud_k3m9qz", "action": "generate", "credits": 60 },
-    { "id": "aud_p2v8nd", "action": "generate", "credits": 25 }
-  ],
+  "audios": [],
   "videos": [
     { "id": "vid_r1v3r0", "action": "generate", "credits": 1000 }
   ],
@@ -218,12 +198,11 @@ Before generating, the request is priced with the same input. The answer:
 }
 ```
 
-- `credits`: what generating the request would charge now, the sum of its images, audios, videos and AI Builder
+- `credits`: what generating the request would charge now, the sum of its images, videos and AI Builder
   pieces;
-- one entry per image, audio, video and AI Builder piece of the request, in its order: `generate` (new, changed or
+- one entry per image, video and AI Builder piece of the request, in its order: `generate` (new, changed or
   failed before) with its price, or `reuse` (the same asset is already there) for 0. A cut-out costs the background
-  removal on top; a sound effect costs per started second of its length (`studioAssets.soundPerSecond` of
-  `ai_credits_get`), a voiceover by its characters, a video by its seconds at its resolution, and a piece the same
+  removal on top; a video by its seconds at its resolution, and a piece the same
   whether it is new or a change;
 - `availableCredits`: what the user can spend, the balance of the genially's team; `pendingCredits`: what the assets
   still being generated for the genially will charge;
@@ -252,10 +231,7 @@ The backend answers the request at once with a `jobId`. Asked for that `jobId`, 
     { "id": "vid_r1v3r0", "state": "ready", "url": "https://…/….mp4", "durationSeconds": 5, "aspectRatio": "16:9",
       "generationId": "…", "credits": 1000 }
   ],
-  "audios": [
-    { "id": "aud_k3m9qz", "state": "ready", "url": "https://…", "durationSeconds": 30, "generationId": "…", "credits": 60 },
-    { "id": "aud_p2v8nd", "state": "ready", "url": "https://…", "generationId": "…", "credits": 25 }
-  ],
+  "audios": [],
   "aibuilder": []
 }
 ```
@@ -273,10 +249,6 @@ The backend answers the request at once with a `jobId`. Asked for that `jobId`, 
     the picture is a rectangle;
   - `generationId` identifies this generation of the picture; a regenerated picture keeps its `id` and gets a new
     one. `model` and `credits` say what made it and what it cost.
-- One entry per audio of the request, by the same `id`, with the `state` of a picture: when `ready`, always `url`,
-  `generationId` and `credits`, and `durationSeconds` (its length) except for a voiceover; when `failed`, always
-  `reason`, `TIMED_OUT` or `ERROR`. A sound effect or a voiceover comes back `ready` in the answer to the request
-  itself.
 - One entry per video, by the same `id`: when `ready`, always `url` (the MP4, to look at it) and `generationId`, the
   team AI video that `window.__videos` gets and `gsVideo` inserts, with `durationSeconds`, `aspectRatio`, `model` and
   `credits`; when `failed`, `reason`.

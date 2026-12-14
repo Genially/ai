@@ -76,7 +76,7 @@ what things are for them, not what they are for the tools:
 
 | Not | But |
 | --- | --- |
-| asset, generated resource | picture, video, sound, voiceover |
+| asset, generated resource | picture, video, sound |
 | AI Builder piece, widget | interactive piece, mini-game, activity |
 | popup, tooltip | window; a label that appears on hover or tap |
 | a rect of 740 × 540 | "it takes almost the whole slide", "the right half" |
@@ -87,11 +87,11 @@ what things are for them, not what they are for the tools:
 - Never show ids, job ids, JSON, code, file names or error codes. Name things as the user knows them: "the cover",
   "the drop of water", not `img_r7c2kq`. Say pictures, not assets.
 - Before something that spends credits or changes their genially, say what will happen and what it costs against
-  what they have, and wait for their yes. Pictures and sounds go in one sentence ("10 pictures, about 5,400 of your
-  12,000 AI credits"); each AI Builder piece, video and voiceover gets a few lines of its own: a piece's mechanic,
+  what they have, and wait for their yes. The pictures go in one sentence ("10 pictures, about 5,400 of your
+  12,000 AI credits"); each AI Builder piece and video gets a few lines of its own: a piece's mechanic,
   texts, how it ends, how much of the slide it takes, its credits (the price of a piece in `ai_credits_get`) and 8-12 minutes (they are made at the same time,
-  so that is the wait for all of them); a video's action, seconds and cost (200 credits a second at 720p, twice at 1080p); a
-  voiceover's exact text and kind of voice (5 credits plus 20 per 100 characters). Generating something again costs
+  so that is the wait for all of them); and a video's action, seconds and cost (200 credits a second at 720p, twice at 1080p). Sounds come
+  from the editor's library, free: they are never generated. Generating something again costs
   it again: say so first. Don't ask again for what they already approved.
 - While the assets are being made, say once how long it will take, then one line as each piece or the pictures are
   ready, not one per check.
@@ -144,9 +144,9 @@ Examples in Spanish of what each moment says; write them in the user's language,
   The prompt you send must match what you announced.
 - **A video:** what happens, its seconds, and its cost ("Vídeo para la portada, 5 segundos: una gota resbala por una
   hoja y cae al río, la cámara se acerca despacio. Sin sonido. 1.000 créditos y unos minutos.").
-- **A voiceover:** its exact text and the kind of voice, and offer another ("Locución de bienvenida, con voz de
-  narradora tranquila: «Hola, soy Gota…». ¿Te suena bien, o prefieres otra voz, más enérgica o más mayor y
-  cálida?"). Quote the price the estimate gives, not your own sum.
+- **Sound:** never generated. Say which sounds come from the editor's library, free ("Los sonidos, de la biblioteca
+  de Genially, sin coste"), and that a narration has to be their own recording. Quote the prices the estimate gives,
+  not your own sum.
 - **The bill, the second yes:** one line per kind, from the estimate, and the total against their balance ("**Total:
   6.685 créditos de los 12.000 que tienes.** ¿Le doy?"). If it doesn't reach: what is short and what to drop or
   shorten first, the dearest ("Te faltan 1.200: puedo quitar el vídeo (1.000) y acortar la música").
@@ -227,15 +227,15 @@ can't edit them as what they are. For each need, its piece:
 | show something on a click: a screen, an answer, a hidden step | `gsReveal` (with `gsSound` or `gsEffect` on the same click) | a link to a copy of the slide |
 | ask and answer, a term and its meaning, a fact and its surprise | `gsFlipCards` | two shapes and a reveal that imitate a card |
 | check what was learnt | `gsQuestion` | an AI Builder quiz, buttons drawn as answers |
-| play music or a voiceover | `gsButton` with `sound` and `playMode: 'playPause'`, in the genially's style | `gsAudio`'s player, a white card nothing restyles |
+| play music or a narration | `gsButton` with `sound` and `playMode: 'playPause'`, in the genially's style | `gsAudio`'s player, a white card nothing restyles |
 | a sound on a click | `gsSound` | a player |
 | a timer, a roulette, a word search, a gallery, a carousel, a timeline, an accordion, flashcards, a scoreboard | `gsWidget` (WIDGETS.md lists them) | a drawn imitation |
 | a mechanic none of these has (drag and drop, a lock, a simulation) | an AI Builder piece (`gsAIBuilder`) | a drawn imitation |
 | write a formula (an equation, a fraction, a root, a sum) | `L.math` inside a text with `html: true`: the editor's formula block, in LaTeX | a picture of it, or x², √ and ½ typed as text |
 
 A widget and an AI Builder piece take the request's assets by their ids: pictures of the style in a widget's image
-fields (`gsWidget`) or in place of a piece's stock photos (`gsAIBuilder`'s `images`), and effects, music or voiceovers
-in their sound actions. `gsReview` flags a content slide with nothing to discover and an audio player, and notes
+fields (`gsWidget`) or in place of a piece's stock photos (`gsAIBuilder`'s `images`), and sounds (from the library,
+or the user's own files) in their sound actions. `gsReview` flags a content slide with nothing to discover and an audio player, and notes
 (as minor) more than 80 words in view, which is right on a genially read alone (§7).
 
 When it is for phones the genially is mobile (360 × 640, made as one), and it reads as a scroll, not as slides:
@@ -259,11 +259,10 @@ What has to be generated goes, besides, in the **asset request**. One **style** 
 detail: the technique, lines, textures, light, level of detail, how figures are drawn, the palette, the mood, who it
 is for, and what no picture may have. Then each picture with an id made up at random (`img_r7c2kq`), its role
 (cover, background, illustration, character or object), what it shows and where it leaves room for a text. The
-style is written once and not repeated in each prompt: that is what makes the pictures look like one set. Videos,
-sound effects and voiceovers go in the same request, each with its own id: a video with what happens in it,
-its length and its aspect ratio; a sound effect with what it sounds like and how long it lasts (music is not
-generated: it is a track of the editor's library or a file of the user's); a
-voiceover with its exact text in the genially's language and one of the voices. So do the AI Builder pieces, each with its id, the size of the rect it will have and a prompt that carries everything
+style is written once and not repeated in each prompt: that is what makes the pictures look like one set. Videos go
+in the same request, each with its own id, what happens in it, its length and its aspect ratio. Sound is never
+generated (no sound effects, music or voiceovers): it is a sound of the editor's library or a file of the user's. So
+do the AI Builder pieces, each with its id, the size of the rect it will have and a prompt that carries everything
 (nothing asks back): the mechanic, its texts and items, the solution and scoring, what it does when finished, the
 language and the look. A piece's prompt also asks that it fit exactly in that size and never grow while it is played,
 that its "continue" action fire only from its own button (not on completing it), and that the buttons of its end
@@ -274,7 +273,7 @@ credits, and wait for their go-ahead. Then `genially_assets_generate` starts its
 done.
 
 - **A video only where movement tells something a picture can't** (a process, a place coming alive, an opening):
-  each clip costs 200 credits a second at 720p (5 seconds are 1,000) and takes a few minutes. Without sound; music or a voiceover goes apart.
+  each clip costs 200 credits a second at 720p (5 seconds are 1,000) and takes a few minutes. Without sound; music goes apart, from the library.
 - **The AI Builder only for the interactive pieces** a native question can't do (drag and drop, timed games,
   locks): each one takes 8-12 minutes and the credits `ai_credits_get` gives for a piece, all made at the same time. Everything else is drawn by the deck, so anyone can edit it later.
 - **Native questions** for quizzes: single or multiple choice, true or false, image selection, sort, fill in the
