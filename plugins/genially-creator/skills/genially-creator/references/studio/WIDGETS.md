@@ -13,7 +13,7 @@ A component keeps the proportions of its default content, and what doesn't fit i
 - tools: calculator (Advanced Calculator), qrGenerator (QR Code Generator), scoreboard (Score Counter Widget), calendar (Interactive Monthly Calendar), rating (Rating), noteWall (Interactive Sticky Notes Board), postIt (Interactive Sticky Note)
 - textsWithEffect: roller (Pro Text Animations), circularShape (Custom Shaped Text), wavyShape (Custom Shaped Text), wordCloud (Interactive Word Cloud), dialog (Speech Bubble Generator)
 - games: dice (no config), coin (no config), randomize (no config), wheel (Spin wheel), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
-- chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Percentage Fill Widget), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram), mindmap (Mind map)
+- chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Fluid percentage), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram), mindmap (Mind map)
 
 ## list
 
@@ -1534,18 +1534,28 @@ No config: it goes in as it comes (its settings are on a group, which a deck can
 
 ## fluidPercentage
 
-### Percentage Fill Widget (@saruman/animatedPercentage)
+### Fluid percentage (@designteam/fluidPercentage)
 
-- shapeType: 'circle' | 'square' | 'teardrop' | 'heart' | 'star' | 'diamond' (Select Shape); default "circle"
-- fillPercentage: textInput (Fill Percentage (0-100)); default "75", up to 3 characters
-- fillColor: colorInput (Fill Color); default "#6C29FF"
-- emptyColor: colorInput (Background Color); default "#F4F4F4"
-- textFontFamily: fontFamily (Number Font); default "Unbounded"
-- textColor: colorInput (Number Color); default "#121212"
-- textSize: 'small' | 'medium' | 'large' | 'extraLarge' (Number Size); default "medium"
-- animationType: 'linear' | 'ease-out' (Animation Timing); default "ease-out"
-- onClickAction: action (On Click Action); optional
-- onFillComplete: action (On Fill Complete Action); optional
+- indicators: list (Percentages); min 1, max 4
+- indicators[].caption: textInput (What it measures); default "", up to 60 characters
+- indicators[].value: numberInput (Percentage); default 50, min 0, max 100
+- visualStyle: 'flat' | 'outline' | 'glass' | 'isometric' | 'beaker' | 'glow' (Style); default "flat"
+- shape: 'circle' | 'column' (Shape); default "circle"
+- outlineThickness: '2' | '5' | '10' | '15' (Outline thickness); default "2", only when visualStyle == "outline" or visualStyle == "beaker"
+- fillAnimation: 'wave' | 'rise' (Fill animation); default "wave", only when visualStyle != "isometric"
+- titleFontFamily: fontFamily (Font); default "Inter Tight"
+- titleColor: colorInput (Colour); default "rgba(13, 13, 13, 1)"
+- titleSize: 'small' | 'medium' | 'large' | 'extraLarge' (Size); default "large"
+- titleBold: switch (Bold); default true
+- bodyFontFamily: fontFamily (Font); default "Inter Tight"
+- bodyTextColor: colorInput (Colour); default "#5A6273"
+- bodyTextSize: 'small' | 'medium' | 'large' | 'extraLarge' (Size); default "small"
+- bodyTextBold: switch (Bold); default false
+- primaryColor: colorInput (Fill); default "rgba(47, 107, 255, 1)"
+- surfaceColor: colorInput (Empty part); default "rgba(226, 234, 255, 1)", only when visualStyle == "flat" or visualStyle == "glass" or visualStyle == "glow"
+- numberOnLiquidColor: colorInput (Number over the fill); default "#FFFFFF", only when (shape == "circle" and visualStyle != "isometric") or visualStyle == "beaker"
+- showBackground: switch (Background); default false
+- backgroundColor: colorInput (Background colour); default "rgba(242, 245, 251, 1)", only when showBackground
 
 ## bubbleMap
 
