@@ -91,7 +91,7 @@ When `run` is called:
 - the genially-creator runtime is loaded: `L`, the `gs*` functions in `DECK_API.md` and `window.geniallyAPI`;
 - every ready asset of the genially, generated with the asset request or uploaded, is in the map of its kind, by its
   id: `window.__imgs` (pictures, for `L.P`
-  and `L.background`), `window.__audios` (sound effects, music and voiceovers, for `gsAudio` and `gsSound`), `window.__aibuilder`
+  and `L.background`), `window.__audios` (the user's audio files, uploaded, for `gsAudio` and `gsSound`), `window.__aibuilder`
   (AI Builder pieces, for `gsAIBuilder`) and `window.__videos` (videos, for `gsVideo`). The deck names ids, never URLs, so the same deck works
   with whatever assets it is given, and a regenerated or uploaded-again one keeps its id. A picture or an audio from
   another site is never in a deck: `open` refuses it and the runtime throws; it is uploaded first and named by its id. Name each id once, at the top, under a name

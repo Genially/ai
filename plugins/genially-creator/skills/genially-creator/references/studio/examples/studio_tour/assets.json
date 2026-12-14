@@ -60,44 +60,7 @@
     }
   ],
   "videos": [],
-  "audios": [
-    {
-      "id": "aud_introvo",
-      "kind": "speech",
-      "voice": "narrator_female",
-      "text": "Imagine typing one sentence: make me a lesson about the solar system, for nine-year-olds, with narration and a final quiz. Your assistant asks you a couple of questions, writes the script, creates the pictures, the sound and the interactive pieces, and builds the whole genially in the editor. Then it plays it, checks it, and hands it over to you. Ready to edit. Ready to share."
-    },
-    {
-      "id": "aud_dingnt",
-      "kind": "sound_effect",
-      "seconds": 1.5,
-      "prompt": "A bright, friendly phone notification ding, two soft rising glassy notes."
-    },
-    {
-      "id": "aud_taptap",
-      "kind": "sound_effect",
-      "seconds": 0.5,
-      "prompt": "A short soft UI tap click on a phone touchscreen."
-    },
-    {
-      "id": "aud_chimes",
-      "kind": "sound_effect",
-      "seconds": 2,
-      "prompt": "A cheerful success chime for a correct answer in a quiz game, sparkly rising arpeggio of bells."
-    },
-    {
-      "id": "aud_buzzer",
-      "kind": "sound_effect",
-      "seconds": 1,
-      "prompt": "A soft, gentle low error buzz for a wrong answer in a game, short and not harsh."
-    },
-    {
-      "id": "aud_whoosh",
-      "kind": "sound_effect",
-      "seconds": 1.5,
-      "prompt": "A light airy whoosh of something being sent away quickly, like sharing a message."
-    }
-  ],
+  "audios": [],
   "aibuilder": [
     {
       "id": "aib_fdchain7k",

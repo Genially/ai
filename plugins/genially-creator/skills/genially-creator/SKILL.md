@@ -1,13 +1,12 @@
 ---
 name: genially-creator
 description: >-
-  Creates a complete interactive genially (presentation, lesson, escape room, game, dossier…) from a topic or the user's own document and a style reference, with the Genially connector and editor, in Genially's cloud or a local browser. Plans it with the user, generates its pictures, videos, sound effects and voiceovers through the connector, writes a deck.js that builds the whole genially from them, runs it in the editor, reviews every slide and fixes it until it looks finished; uses the AI Builder only for the interactive pieces, the editor's library for ready-made ones, and windows and tooltips for secondary information. Use it when asked to "make me a genially / a presentation / an escape room about…", "with this style", "with interactive pieces" or "with sound", and to add slides, pieces or sound to a genially the user already has (also: "hazme un genially sobre…", "una presentación sobre…", "un escape room sobre…", "añade a mi genially…", "cambia este genially", "convierte este documento en un genially").
+  Creates a complete interactive genially (presentation, lesson, escape room, game, dossier…) from a topic or the user's own document and a style reference, with the Genially connector and editor, in Genially's cloud or a local browser. Plans it with the user, generates its pictures and videos through the connector, writes a deck.js that builds the whole genially from them, runs it in the editor, reviews every slide and fixes it until it looks finished; uses the AI Builder only for the interactive pieces, the editor's library for ready-made ones, and windows and tooltips for secondary information. Use it when asked to "make me a genially / a presentation / an escape room about…", "with this style", "with interactive pieces" or "with sound", and to add slides, pieces or sound to a genially the user already has (also: "hazme un genially sobre…", "una presentación sobre…", "un escape room sobre…", "añade a mi genially…", "cambia este genially", "convierte este documento en un genially").
 ---
 
 # genially-creator (v0.28)
 
-Makes geniallys like a 22-slide history presentation with 5 AI Builder pieces and 8 audio clips, or an 11-slide escape
-room. The reference deck is the `deck.js` in [references/studio/examples/studio_tour/DECK.md](references/studio/examples/studio_tour/DECK.md),
+Makes geniallys like a 22-slide history presentation with 5 AI Builder pieces, or an 11-slide escape room. The reference deck is the `deck.js` in [references/studio/examples/studio_tour/DECK.md](references/studio/examples/studio_tour/DECK.md),
 a 10-slide product tour, with the asset request it uses ([assets.json](references/studio/examples/studio_tour/assets.json)):
 native buttons, windows laid out from their box, native questions and flip cards, a library widget and music, an AI
 Builder piece with its full prompt, a phone of layers shown on click with sounds, entrance animations, links wired at
@@ -51,7 +50,7 @@ them has cost runs errors that they explain.
   exact price against their credits (step 4), before any credit is spent. Say what each thing costs: **each AI Builder
   piece takes 8-12 minutes and the credits of `studioAssets.aiBuilderPiece` in `ai_credits_get`, and they are made at
   the same time**; a video, 200 credits a second at
-  720p (twice at 1080p); a voiceover, 5 credits plus 20 per 100 characters; a picture and a second of sound, the rates
+  720p (twice at 1080p); a picture, the rate
   `ai_credits_get` gives (`studioAssets`: pictures are most of the cost of almost every genially, so never leave them
   out of what you say the plan will cost). Generating something again costs it again: say what and how much before. Don't ask again for what they
   approved.
@@ -61,8 +60,7 @@ them has cost runs errors that they explain.
   should look for themselves.
 - **Never a long silence.** Before the build and the review, say once about how long they take; then a line every
   five slides or so, with what you fixed. `GUIDE.md` §2 has the messages.
-- **The MCP keeps the assets; the deck places them.** Pictures, videos, sound effects, voiceovers and AI
-  Builder pieces go in
+- **The MCP keeps the assets; the deck places them.** Pictures, videos and AI Builder pieces go in
   the asset request (`genially_assets_generate`), each with its own id; the user's own pictures and audio files, and
   the ones you make for the genially (an SVG, a PNG drawn with code), are uploaded with `genially_assets_upload`, free,
   each with its own id too. Never a file or a URL you don't have: no made-up links, no stand-in for a file the user
@@ -116,8 +114,10 @@ them has cost runs errors that they explain.
    game, dossier), who it is for, what it is for (what the audience should know or do at the end), the tone, the
    language, the duration and the graphic style: offer two or three styles that suit it, or ask for a reference (an
    image, a brand, a genially). A couple of questions at a time, not a form; what they leave open, propose and say.
-   Ask where the pictures and sounds come from: generated with their AI credits, their own files (free), made by you
-   (an SVG, a diagram drawn with code, free), or a mix. For every file they attach, ask what it is for when it isn't
+   Ask where the pictures come from: generated with their AI credits, their own files (free), made by you
+   (an SVG, a diagram drawn with code, free), or a mix. **Sound is never generated** (no sound effects, music or
+   voiceovers): it comes from the editor's library (`gsLibrarySound`, free) or from the user's own files, uploaded; a
+   narration is the user's own recording. For every file they attach, ask what it is for when it isn't
    clear: a picture to show in the genially, a reference for the style, or a source of information to read (a PDF, a
    photo of notes), which is never shown; an audio, as music, a voiceover or an effect.
    **When they give a document, their notes or their slides to turn into a genially**, read it whole first: the
@@ -150,7 +150,7 @@ them has cost runs errors that they explain.
    - for games, the full solution (codes, answers);
    - the style: palette (hex), fonts Genially has, graphic resources (tape, torn paper, grid, frames…) and the style
      of the pictures.
-   Show it in plain prose, with how many AI Builder pieces, videos and voiceovers it has and what they cost by the
+   Show it in plain prose, with how many AI Builder pieces and videos it has and what they cost by the
    rates above, each piece with what it is, and each one with right and wrong with the mode you propose and what
    it means, asking whether to leave them so or change any. Say about how long it will take (a few minutes for the pictures, 8-12 more with
    pieces, then about a minute a slide to build and review: 24 slides with 2 pieces took 36 minutes on 19 Nov
@@ -168,13 +168,12 @@ them has cost runs errors that they explain.
    each with its id, and keep the answers (real size, length) in the working folder.
    Then what is generated: the asset request (`assets.json` in the working folder, as `references/studio/ASSETS.md`
    says), only for what they don't have: one style for every picture, each picture with its id, each video with its id, what happens in it, its
-   length and aspect ratio (a few minutes, 200 credits a second at 720p), each sound effect with its id,
-   prompt and length, each voiceover with its id, its exact text and its voice, and each AI Builder piece with its id,
+   length and aspect ratio (a few minutes, 200 credits a second at 720p), and each AI Builder piece with its id,
    its full prompt and the size of its rect (`studioAssets.aiBuilderPiece` credits and 8-12 minutes each). Price it with
    `genially_assets_ai_credits_estimate_get`. Then tell the user what will be made, in their words: each AI Builder
    piece (its mechanic, its texts and items, how it ends, how much of the slide it takes, its credits and minutes,
    and the wait, 8-12 minutes for all of them since they are made at the same time), each video (what moves in it, its seconds and its
-   credits), each voiceover (its exact text and the kind of voice), the pictures and sounds as one line, and the total
+   credits), the pictures as one line, and the total
    against their balance. Wait for their yes, then `genially_assets_generate`, and follow it with `genially_assets_get`
    until every asset is ready, with one line to the user as each piece is ready, not one per check. Ask again after
    the job's `retryAfterSeconds` (a minute while pieces are being made), never after a longer wait of your own (no
@@ -209,18 +208,18 @@ them has cost runs errors that they explain.
    argument says how it plays, as the panel's "Playback options": a video behind a slide's content takes
    `{ autoplay: true, loop: true, hideControls: true }` (autoplay turns the sound off: a browser starts no video
    with sound by itself), and `gsVideoOptions(itemId, { … })` changes a video that is already there.
-   Music and voiceovers go on a native button in the genially's style that plays and pauses them:
+   Music and a narration (the user's own recording, uploaded) go on a native button in the genially's style that plays and pauses them:
    `gsButton(sid, rect, '♪  Music', style, { sound: track.url, loop: true, volume: 25, playMode: 'playPause' })`
    (background music at about 20-30; the track comes from the editor's library, `gsLibrarySound`, or is a file of
-   the user's, uploaded: music is never generated). `gsSound(ids, SND.door)` plays one on click, by the ids of the request, from
-   `window.__audios`; a common sound from the library goes by its URL (`gsLibrarySound`). `gsAudio` puts the
+   the user's, uploaded: sound is never generated). `gsSound(ids, door.url)` plays one on click: a sound from the
+   library goes by its URL (`gsLibrarySound`), a file of the user's by its id, from `window.__audios`. `gsAudio` puts the
    editor's player, a white card nothing restyles: only if the person wants to see the audio's time and scrub it. Details in
    [references/LESSONS.md](references/LESSONS.md#videos).
 9. **AI Builder pieces**, already in the deck: each piece is an asset of the request (step 4), generated and
    published by the connector in several minutes; the deck puts it on its slide with
    `await gsAIBuilder(sid, PIECE.quiz, [x, y, w, h], { goTo: nextSlideId, sounds: { success: SND.win }, label: 'Sort the planets' })`, at the
-   rect the request gave it, and fills its "continue" action and its sounds (an effect, music or a voiceover of the
-   request); `label` is what a screen reader calls the piece, in the genially's language. A piece that does not end (an animation, a tool) has no "continue": no `goTo` for it. Its stock photos go with `images: { 'path.of.field': IMG.chest }`: the request's pictures in the style
+   rect the request gave it, and fills its "continue" action and its sounds (a sound of the library by its URL, or a
+   file of the user's by its id); `label` is what a screen reader calls the piece, in the genially's language. A piece that does not end (an animation, a tool) has no "continue": no `goTo` for it. Its stock photos go with `images: { 'path.of.field': IMG.chest }`: the request's pictures in the style
    (the paths come from `AIB.images(sid)`, through `eval`, once the piece is on a slide; put them in the deck so a rebuild keeps them). Its prompt carries everything, since
    nothing asks back: the style of the genially, the exact mechanic, the texts and items, the solution and scoring,
    what it does when finished, the language, and no stock photos, plus the guide's

@@ -413,7 +413,7 @@ Seen on 3 Dec 2026 (production editor):
 - **The Genially MCP generates them**, in the asset request: each with its id, what happens in it, its length (2 to
   20 seconds) and its aspect ratio. They take a few minutes and are charged when delivered, by the second (200 a
   second at 720p): say the cost before, it is the dearest asset.
-  - No sound: music or a voiceover goes apart, as an audio.
+  - No sound: music goes apart, from the library.
   - Describe what moves and how the camera does, not a still scene: "a drop slides down a leaf and falls into the
     river, slow push in", not "a river in the morning". No text in the image.
   - The deck places them by id, from `window.__videos`: `gsVideo(sid, VID.river, [x, y, w])`. Check in the preview
@@ -421,28 +421,25 @@ Seen on 3 Dec 2026 (production editor):
 
 ## Audio
 
-- **The Genially MCP generates it**, in the asset request, with the team's AI credits: sound effects, each
-  with its id, prompt and length (2 credits a second), and voiceovers, each with its id, its exact text and one of 12
-  voices (any voice speaks the language of its text), charged as text to speech by its characters (5 credits plus
-  20 per 100 characters): tell the user its text and the kind of voice before generating it.
-  - Describe the sound, not the scene: "single wooden door knock", not "someone arrives". A sound effect is ready
-    when `genially_assets_generate` answers.
-  - Music is never generated: take a track from the editor's library (`gsLibrarySound`, no credits) or use one of
-    the user's, uploaded with `genially_assets_upload`.
-  - A voiceover's text is what is said, word for word, in the genially's language: write it to be heard (short
-    sentences, numbers and abbreviations in words). It is ready when `genially_assets_generate` answers.
-  - The deck places them by id, from `window.__audios`: on a native button (`gsButton` with `sound`), `gsSound` (on
-    click) or, only to see the time and scrub it, `gsAudio` (the editor's player).
-  - A common sound (a bell, applause) costs nothing from the library: `gsLibrarySound(query)` gives its URL.
+- **Sound is never generated**: no sound effects, music or voiceovers in the asset request. A sound comes from the
+  editor's library or is a file of the user's, uploaded with `genially_assets_upload` (free).
+  - A common sound (a bell, applause, a success chime) or a music track: `gsLibrarySound(query)` gives its URL, no
+    credits. The library matches the whole text, so search for what it is ("bell", "applause"), not the scene; give
+    `maxSeconds` for an effect, or a long song can come first.
+  - A narration is the user's own recording, uploaded. When the plan wants one and they have none, say so and offer
+    the text on the slide or in a window instead.
+  - The deck places a library sound by its URL and an uploaded file by its id (`window.__audios`): on a native
+    button (`gsButton` with `sound`), `gsSound` (on click) or, only to see the time and scrub it, `gsAudio` (the
+    editor's player).
 - **The player's size**: at 64 its time label came out cut at the right edge. Check it in the screenshot and give it
   more room.
 - **The player's look**: it is a white card with the audio's title and time, and nothing restyles it; on a dark slide
-  (2 Nov 2026) the title came out cut to one letter. Music and voiceovers go on a native button in the slide's style:
+  (2 Nov 2026) the title came out cut to one letter. Music and a narration go on a native button in the slide's style:
   `gsButton(…, { sound, loop, volume, playMode: 'playPause' })`; the same button pauses it and, pressed again, goes on
   where it stopped. `gsReview` flags a player.
 - **Volume**: background music at 20-30 under a narration (`{ volume: 25, loop: true }`); effects at 100.
-- In the pieces, a sound goes in their sound actions: `gsAIBuilder(…, { sounds: { success: SND.win } })` by the
-  audio's id. A piece's prompt is written before its audios exist, so it can't carry their URLs.
+- In the pieces, a sound goes in their sound actions: `gsAIBuilder(…, { sounds: { success: win.url } })`, a library
+  sound by its URL or a file of the user's by its id. A piece's prompt never carries sound URLs.
 - It cannot be heard from here: say so in the report.
 
 ## Browser
