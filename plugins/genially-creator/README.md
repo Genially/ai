@@ -5,9 +5,13 @@ reference and it plans the genially with you, generates its pictures, videos, so
 then builds every slide in the Genially editor, reviews each one and fixes what looks unfinished. It can also add
 slides, pieces or sound to a genially you already have.
 
+It also reads how a genially went. Ask "how did my class do with…" and it reads the genially's Activity (who took
+part and finished, the questions most got wrong and the wrong answer most chose, who needs help, what the open
+answers say) and suggests what to reinforce. That part only reads: it changes nothing and spends no credits.
+
 ## What you need
 
-- A Genially account with AI credits.
+- A Genially account with AI credits to create geniallys; to read results, a plan that includes Activity.
 - The Genially connector, included with the plugin: you sign in to your Genially account when you install it in Codex,
   or the first time Claude uses it. If you already have the Genially connector, the plugin uses the same one.
 - Nothing else: it builds in Genially's cloud browser, through the connector, in every app (a chat on the web or on

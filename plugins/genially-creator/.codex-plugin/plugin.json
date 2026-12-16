@@ -1,7 +1,7 @@
 {
   "name": "genially-creator",
-  "version": "0.54.1",
-  "description": "Builds complete, interactive geniallys inside the Genially editor from a topic and a style: slides, AI Builder pieces, windows, AI images and videos, voiceovers and sound effects.",
+  "version": "0.55.0",
+  "description": "Builds complete, interactive geniallys inside the Genially editor from a topic and a style: slides, AI Builder pieces, windows, AI images and videos, voiceovers and sound effects. Also reads a genially's Activity and reports how participants did.",
   "author": {
     "name": "Genially",
     "url": "https://genially.com"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Genially Studio",
     "shortDescription": "Create interactive geniallys",
-    "longDescription": "Plan a genially with you, generate its pictures, videos, sounds and AI Builder pieces with the Genially connector, and build every slide in the Genially editor, in Genially's cloud browser: it works the same in every app, with nothing to install or open. It uses your team's AI credits, and you approve the cost first.",
+    "longDescription": "Plan a genially with you, generate its pictures, videos, sounds and AI Builder pieces with the Genially connector, and build every slide in the Genially editor, in Genially's cloud browser: it works the same in every app, with nothing to install or open. It uses your team's AI credits, and you approve the cost first. It also reads how a genially went: who took part and finished, the hardest questions and what to reinforce.",
     "developerName": "Genially",
     "category": "Productivity",
     "capabilities": [
