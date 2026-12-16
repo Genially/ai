@@ -1,11 +1,12 @@
-# Publishes genially-creator as a GitHub release every time main changes it, with three ZIPs:
-#   genially-studio-<version>-openai.zip          plugins/genially-creator with its files at the root, which is what
-#                                                 is uploaded by hand to OpenAI's plugin dashboard.
-#   genially-studio-<version>-copilot.zip         the Microsoft 365 app package for Copilot Cowork: the manifest and
-#                                                 icons of copilot/genially-creator plus the plugin's skills/, all at
-#                                                 the root.
-#   genially-studio-<version>-copilot-studio.zip  the skill alone for Copilot Studio, which only takes a ZIP with one
-#                                                 folder that holds SKILL.md and its resources.
+# Publishes genially-creator as a GitHub release every time main changes it. Each release holds, for its version:
+#   genially-studio-<version>-openai.zip                  plugins/genially-creator with its files at the root, which
+#                                                         is what is uploaded by hand to OpenAI's plugin dashboard.
+#   genially-studio-<version>-copilot.zip                 the Microsoft 365 app package for Copilot Cowork: the
+#                                                         manifest and icons of copilot/genially-creator plus the
+#                                                         plugin's skills/, all at the root.
+#   genially-studio-<version>-copilot-studio-<skill>.zip  one per skill of the plugin (genially-creator,
+#                                                         genially-results), for Copilot Studio, which only takes a
+#                                                         ZIP with one folder that holds SKILL.md and its resources.
 # A new version makes the release genially-creator-v<version>; a change that keeps the version replaces that
 # release's ZIPs, so a release always holds what main has.
 name: release
@@ -75,16 +76,25 @@ jobs:
           unzip -l "$zip"
           echo "zip=$zip" >> "$GITHUB_OUTPUT"
 
-      - name: Zip the Copilot Studio skill
+      - name: Zip each skill for Copilot Studio
         id: copilot_studio
         env:
           VERSION: ${{ steps.package.outputs.version }}
         run: |
           set -euo pipefail
-          zip="$RUNNER_TEMP/genially-studio-$VERSION-copilot-studio.zip"
-          (cd plugins/genially-creator/skills && zip -q -r -X -D "$zip" genially-creator -x '*.DS_Store')
-          unzip -l "$zip"
-          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+          out="$RUNNER_TEMP/copilot-studio"
+          mkdir -p "$out"
+          for dir in plugins/genially-creator/skills/*/; do
+            skill=$(basename "$dir")
+            if [ ! -f "$dir/SKILL.md" ]; then
+              echo "::error::skills/$skill has no SKILL.md"
+              exit 1
+            fi
+            zip="$out/genially-studio-$VERSION-copilot-studio-$skill.zip"
+            (cd plugins/genially-creator/skills && zip -q -r -X -D "$zip" "$skill" -x '*.DS_Store')
+            unzip -l "$zip"
+          done
+          echo "dir=$out" >> "$GITHUB_OUTPUT"
 
       - name: Publish the release
         env:
@@ -92,14 +102,15 @@ jobs:
           VERSION: ${{ steps.package.outputs.version }}
           ZIP: ${{ steps.package.outputs.zip }}
           COPILOT_ZIP: ${{ steps.copilot.outputs.zip }}
-          COPILOT_STUDIO_ZIP: ${{ steps.copilot_studio.outputs.zip }}
+          COPILOT_STUDIO_DIR: ${{ steps.copilot_studio.outputs.dir }}
         run: |
           set -euo pipefail
           tag="genially-creator-v$VERSION"
+          zips=("$ZIP" "$COPILOT_ZIP" "$COPILOT_STUDIO_DIR"/*.zip)
           if gh release view "$tag" > /dev/null 2>&1; then
-            gh release upload "$tag" "$ZIP" "$COPILOT_ZIP" "$COPILOT_STUDIO_ZIP" --clobber
+            gh release upload "$tag" "${zips[@]}" --clobber
             echo "Release $tag was there: its ZIPs now hold ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"
           else
-            gh release create "$tag" "$ZIP" "$COPILOT_ZIP" "$COPILOT_STUDIO_ZIP" --target "$GITHUB_SHA" --title "genially-creator $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" "${zips[@]}" --target "$GITHUB_SHA" --title "genially-creator $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
             echo "Release $tag created from ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"
           fi
