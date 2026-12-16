@@ -4,7 +4,7 @@ The deck surface: every function a deck may call, as TypeScript declarations. Th
 the surface version.
 
 ```ts
-// The deck surface, version 8: everything a deck.js may call, for a model writing one and for the checker that
+// The deck surface, version 9: everything a deck.js may call, for a model writing one and for the checker that
 // validates it. The contract around it (shape of a deck, the log, what is forbidden, the rules that make a genially
 // look finished) comes with it.
 //
@@ -57,6 +57,12 @@ interface GsTextOptions extends GsEntrance {
    * it at y. Until then the box is at y.
    */
   valign?: 'top' | 'center' | 'bottom';
+  /**
+   * The text scrolls inside the rect's height (the editor's scroll block): for a long text that belongs on the page,
+   * read next to the rest (a transcript, a source, terms, a glossary). Needs the rect's height; no `list` (write
+   * <ul> with `html`) and no `valign`. Give the box a visible card or border so it reads as a box that scrolls.
+   */
+  scroll?: boolean;
   /** A multiple of the size (1.4). */
   lineHeight?: number;
   /** A real list, one item per line of `text` (not lines starting with "•"). Takes no brand. */
@@ -304,6 +310,24 @@ declare function gsCourse(course: {
   continues?: string[];
   menu?: { title?: string | null; navigation?: 'free' | 'sequential'; numberLessons?: boolean; showSearch?: boolean; initialState?: 'open' | 'collapsed'; appearance?: 'brand' | 'creation' | 'light' | 'dark' };
 }): Promise<unknown>;
+
+// ---------- The base background and page transitions ----------
+
+/**
+ * The genially's base background (the editor's "infinite background"): what fills the screen around the canvas when
+ * the screen is not the canvas's shape. Give it the colour of the pages (the same colour as their background), or,
+ * with no argument, the colour most pages have. Returns the colour set, or null when most pages are pictures and no
+ * colour was given (then pass the palette's colour that frames the pictures), or on an editor without it.
+ */
+declare function gsBaseBackground(colour?: string): string | null;
+/**
+ * One entrance transition for every page (or the pages named), along the way the genially is read: 'horizontal'
+ * ('slide', 'fade-in', 'reveal') for one that goes forward like a book or a timeline, 'vertical' (the same, and
+ * 'push') for one read downwards like a document, 'center' ('fade-in', 'zoom-in', 'zoom-out', 'focus') for one with
+ * no line to follow (a map, an index, a game of stations); 'none' in any. Returns the pages changed, or null on an
+ * editor without page transitions.
+ */
+declare function gsTransition(effect: 'none' | 'slide' | 'fade-in' | 'reveal' | 'push' | 'zoom-in' | 'zoom-out' | 'focus', options?: { orientation?: 'horizontal' | 'vertical' | 'center'; slides?: string[] }): number | null;
 
 // ---------- Native questions ----------
 

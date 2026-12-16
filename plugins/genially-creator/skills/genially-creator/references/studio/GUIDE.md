@@ -64,6 +64,14 @@ The type decides how it is navigated (gsNavigation, gsCourse), and with it which
 
 Say the mode in the plan in the user's words ("you move on with the arrows", "you find your way with the course menu").
 
+The way it is read also gives its **page transition**, one for the whole genially (gsTransition): **horizontal**
+when it goes forward like a book or a timeline (a presentation, a lesson, a story, a course), **vertical** when it is
+read downwards like a document (a dossier, a report, a microsite that reads as a web page, anything for phones),
+**center** (a fade or a zoom) when there is no line to follow (a map, an index, an escape room with stations, a
+video). A slide or a fade for something calm, a reveal for a story, a zoom for a game. And its **base background**
+(gsBaseBackground), what fills the screen around the canvas: the colour of the pages, so the canvas melts into the
+screen; never white beside coloured pages.
+
 ## 2. Talking to the user
 
 The user sees a genially, not the tools behind it. What the tools answer is for you: tell the user what it means for
@@ -202,10 +210,27 @@ And vary them:
 - **Entrances follow the composition.** Reading order is the rule; the effect that opens a full-bleed picture is not
   the one that opens a row of cards.
 
-**Something to discover on every content slide.** A genially is touched, not only read: every slide between the
-cover and the end has at least one thing the person clicks, hovers or plays (a label on hover, a window, something a
-click shows, a card that turns, a question, a piece, a sound). Only video mode, where nothing must be clicked, goes
+**Something to discover, where it belongs.** A genially is touched, not only read: most slides between the cover and
+the end have something the person clicks, hovers or plays (a label on hover, a window, something a click shows, a
+card that turns, a question, a piece, a sound). It comes from the content, never added for its own sake: a slide
+read alone that says all it has to say may stay as it is, and video mode, where nothing must be clicked, goes
 without.
+
+**On the item, or a button: as a designer would.** There is no quota of buttons; each one has to earn its place.
+
+- **On the item itself** when the item invites the touch and what it shows is its own: a picture that opens its
+  detail, a card that turns or opens its file, an icon or a term with its tooltip, a place on a map, a step of a
+  diagram. The page stays clean and the content is the interface. The item must look touchable: a card with a
+  shadow or a border, an icon, a "+" on its corner, a hover; one that doesn't is a button.
+- **A button** when it is an action the item doesn't suggest or that must be seen: start, check, go to another
+  section, play the music, "how to play"; or when the item is small, decorative, or already does something else.
+- Before adding one, ask what a designer would: would the person know this can be pressed without the button? Does
+  it repeat what the player's arrows or the item already do? How many things compete for attention on this page, and
+  which is the main one?
+- **Hierarchy.** One main button per page at most, in the accent colour; the others quieter (outline, text, small).
+  Buttons that repeat one pattern (the "+" of a picture, the stations of a map) share one style and one size.
+- **Music** is one button for the whole genially (on the cover, or in the same corner of every page), not one per
+  page. Points on a picture: four or five at most; more is a set of flip cards or a piece.
 
 **How much is in view depends on how it is used.** Shown on a screen or played (a live presentation, a game, an
 escape room): the main idea is in view and the detail is discovered; keep what is in view short, about 80 words
@@ -223,7 +248,8 @@ can't edit them as what they are. For each need, its piece:
 | To… | Use | Not |
 | --- | --- | --- |
 | give a definition, a hint, a detail on hover | `gsTooltip` on the item or on a group (box and text), with a `style` that matches the deck | a text that is always there |
-| show more than fits: an explanation, examples, a fact card | a window: `gsButton` with `popup` | a second slide, a long text |
+| show more than fits: an explanation, examples, a fact card | a window from the item it explains (`gsPopup` on it), or `gsButton` with `popup` when no item fits | a second slide, a long text, a window for a line or two (that is a tooltip) |
+| keep a long text on the page, read next to the rest (a transcript, a source, terms, a glossary) | a scroll text, `L.T(…, { scroll: true })` on a card | a smaller font, a text running off its card |
 | show something on a click: a screen, an answer, a hidden step | `gsReveal` (with `gsSound` or `gsEffect` on the same click) | a link to a copy of the slide |
 | ask and answer, a term and its meaning, a fact and its surprise | `gsFlipCards` | two shapes and a reveal that imitate a card |
 | check what was learnt | `gsQuestion` | an AI Builder quiz, buttons drawn as answers |
@@ -235,8 +261,9 @@ can't edit them as what they are. For each need, its piece:
 
 A widget and an AI Builder piece take the request's assets by their ids: pictures of the style in a widget's image
 fields (`gsWidget`) or in place of a piece's stock photos (`gsAIBuilder`'s `images`), and effects, music or voiceovers
-in their sound actions. `gsReview` flags a content slide with nothing to discover and an audio player, and notes
-(as minor) more than 80 words in view, which is right on a genially read alone (§7).
+in their sound actions. `gsReview` flags an audio player, and notes (as minor) a content slide with nothing to discover, a button
+that repeats the player's arrows, a window for a few words and more than 80 words in view, which is right on a
+genially read alone (§7). A scroll text doesn't count as words in view.
 
 When it is for phones the genially is mobile (360 × 640, made as one), and it reads as a scroll, not as slides:
 
@@ -252,7 +279,8 @@ When it is for phones the genially is mobile (360 × 640, made as one), and it r
 The plan is agreed with the user in the chat, in plain prose, before anything is generated: the design direction,
 every slide with its composition, its texts (facts checked: dates, figures, names) and what it carries (pictures,
 windows, tooltips, a native question, audio, an AI Builder piece) and why; the navigation mode and, from it, the
-buttons each slide needs (§1), with a visible way into every part; and for games, the full solution. With it,
+buttons each slide needs (§1), with a visible way into every part; the page transition and its orientation, and
+the base colour (§1); and for games, the full solution. With it,
 about how long the whole thing takes.
 
 What has to be generated goes, besides, in the **asset request**. One **style** for every picture, written in

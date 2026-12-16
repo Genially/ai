@@ -356,16 +356,21 @@ window.AG = (() => {
     B(s, [60, 116, 1000, 30], 'Pick your world: each card opens three requests ready to copy.', { size: 18, color: C.soft, delay: 0.15 });
     for (const [k, [e, title, line, col, reqs]] of PROFILES.entries()) {
       const x = 60 + k * 275, d = 0.25 + k * 0.15;
-      await box(s, [x, 170, 255, 360], C.card, { delay: d }, 24);
-      await box(s, [x + 24, 192, 48, 6], col, { delay: d }, 3);
-      T(s, [x + 24, 214, 80, 70], e, { size: 48, fx: 'fade-in', delay: d });
-      T(s, [x + 24, 290, 210, 36], title, { size: 26, font: TITLE, bold: true, fx: 'fade-in', delay: d });
-      T(s, [x + 24, 336, 210, 80], line, { size: 16, color: C.soft, fx: 'fade-in', delay: d });
-      const { id } = await gsButton(s, [x + 24, 450, 180, 52], '3 requests', BTN(col, col === C.violet ? C.white : C.night), {
-        // A blank line between requests: L.T keeps it as an empty paragraph.
-        popup: win(`${e} ${title}: three requests`, reqs.split('\n').join('\n\n'), { size: 22 }), ...WIN,
-      });
-      gsAnimate(id, 'fade-in', { delay: d + 0.3 });
+      // The card is what opens its window: the slide says so, and a button under each card would repeat it four times.
+      // It looks touchable ("3 requests →" in its colour, like a link) and is grouped to answer the click as one.
+      const card = await box(s, [x, 170, 255, 360], C.card, { delay: d }, 24);
+      const bar = await box(s, [x + 24, 192, 48, 6], col, { delay: d }, 3);
+      const parts = [
+        card, bar,
+        T(s, [x + 24, 214, 80, 70], e, { size: 48, fx: 'fade-in', delay: d }),
+        T(s, [x + 24, 290, 210, 36], title, { size: 26, font: TITLE, bold: true, fx: 'fade-in', delay: d }),
+        T(s, [x + 24, 336, 210, 80], line, { size: 16, color: C.soft, fx: 'fade-in', delay: d }),
+        T(s, [x + 24, 470, 210, 30], '3 requests  →', { size: 18, font: TITLE, bold: true, color: col, fx: 'fade-in', delay: d }),
+      ];
+      const group = api.groupItems(parts);
+      gsAnimate(group, 'fade-in', { delay: d });
+      // A blank line between requests: L.T keeps it as an empty paragraph.
+      await gsPopup(group, win(`${e} ${title}: three requests`, reqs.split('\n').join('\n\n'), { size: 22 }), { ...WIN, name: `Ideas · ${title}` });
     }
   });
 
@@ -398,6 +403,11 @@ window.AG = (() => {
       try { await r.build(); window.__deckLog.push('ok ' + r.name); } catch (e) { window.__deckLog.push(`error ${r.name}: ${e.message}`); }
     }
     try { if (!names) await gsNavigation('standard'); } catch (e) { window.__deckLog.push('navigation: ' + e.message); }
+    // The whole genially: the base in the pages' colour, and one transition along the way it is read (a tour that goes
+    // forward like a book: horizontal).
+    try {
+      if (!names) { gsBaseBackground(C.night); gsTransition('slide', { orientation: 'horizontal' }); }
+    } catch (e) { window.__deckLog.push('base or transition: ' + e.message); }
     const w = wire();
     window.__deckLog.push(`links ${w.links}, errors ${w.errors.length}${w.errors.length ? ': ' + w.errors.join('; ') : ''}`);
     window.__deckLog.push('done');
