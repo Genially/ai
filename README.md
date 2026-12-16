@@ -30,6 +30,7 @@ The plugin is listed as **Genially Studio**. Its id is `genially-creator`, and i
 | Codex CLI and the Codex app (Codex in the ChatGPT desktop app) | [Two commands](#codex-cli-and-codex-app) |
 | ChatGPT in a workspace | [An admin imports the marketplace](#chatgpt-workspaces) |
 | Microsoft 365 Copilot Cowork | [Upload a ZIP](#microsoft-365-copilot-cowork) (not tested by Genially yet) |
+| Microsoft Copilot Studio | [Upload the skill and add the connector](#microsoft-copilot-studio) (not tested by Genially yet) |
 | Codex IDE extension | Not available: the extension doesn't support plugins. Use the Codex CLI or the Codex app. |
 | Any other app that supports MCP | [The connector alone](#the-connector-alone) |
 
@@ -97,6 +98,16 @@ Copilot Cowork installs a plugin from a ZIP. Genially hasn't tested this one ins
 You need a Microsoft 365 Copilot license with access to Cowork, and an administrator of your organization may have to consent to the Genially connector first. For the whole organization, an administrator uploads the same ZIP in the Microsoft 365 admin center (**Manage apps** > **Upload custom app**) and chooses who gets it. Custom plugins don't work in Cowork on mobile. Microsoft's own steps are in [its page on plugins in Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins).
 
 The ZIP is the manifest and icons of [copilot/genially-creator](copilot/genially-creator) plus the plugin's `skills/` folder.
+
+### Microsoft Copilot Studio
+
+Copilot Studio takes the skill and the connector separately, and you add both to the same agent. Genially hasn't built a whole genially from Copilot Studio yet.
+
+1. Download `genially-studio-<version>-copilot-studio.zip` from the [latest release](https://github.com/Genially/ai/releases/latest). The ZIP that ends in `-copilot.zip` is the one for Copilot Cowork, and Copilot Studio rejects it.
+2. Open your agent in Copilot Studio. In **Skills**, select **Upload a skill** and choose the ZIP.
+3. In **Tools**, add a **Model Context Protocol** server with the URL `https://mcp.genially.com/mcp` and **OAuth 2.0** authentication, and sign in with your Genially account.
+
+You need a Copilot Studio user license and permission to create agents, which an administrator of your organization gives you. Microsoft's own steps are in its pages on [uploading a skill](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing) and on [adding an MCP server](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent).
 
 ### The connector alone
 
