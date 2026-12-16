@@ -4,7 +4,7 @@ description: >-
   Creates a complete interactive genially (presentation, lesson, escape room, game, dossier…) from a topic or the user's own document and a style reference, with the Genially connector and editor, in Genially's cloud or a local browser. Plans it with the user, generates its pictures, videos, sound effects and voiceovers through the connector, writes a deck.js that builds the whole genially from them, runs it in the editor, reviews every slide and fixes it until it looks finished; uses the AI Builder only for the interactive pieces, the editor's library for ready-made ones, and windows and tooltips for secondary information. Use it when asked to "make me a genially / a presentation / an escape room about…", "with this style", "with interactive pieces" or "with sound", and to add slides, pieces or sound to a genially the user already has (also: "hazme un genially sobre…", "una presentación sobre…", "un escape room sobre…", "añade a mi genially…", "cambia este genially", "convierte este documento en un genially").
 ---
 
-# genially-creator (v0.28)
+# genially-creator (v0.29)
 
 Makes geniallys like a 22-slide history presentation with 5 AI Builder pieces and 8 audio clips, or an 11-slide escape
 room. The reference deck is the `deck.js` in [references/studio/examples/studio_tour/DECK.md](references/studio/examples/studio_tour/DECK.md),
@@ -94,6 +94,10 @@ them has cost runs errors that they explain.
   reading order, and every window is laid out from its real box, clear of its edge and its close button. Recipes
   in [LESSONS.md](references/LESSONS.md#animations) and [LESSONS.md](references/LESSONS.md#windows-and-tooltips);
   step 11 checks both, with the review every build answers with and by looking. The person should never have to ask for this review.
+- **The whole genially, too**: one page transition along the way it is read and a base background in the pages'
+  colour, never white beside coloured pages ([LESSONS.md](references/LESSONS.md#the-base-background-and-page-transitions)).
+- **Buttons as a designer would**: the interaction on the item when the item invites it, a button for an action
+  that must be seen; no button that repeats the player's arrows (GUIDE §4).
 - Work on a new genially made with `create_genially`, or on a genially of the user's they ask you to change
   ([Changing an existing genially](#changing-an-existing-genially)). Never on catalogue originals, and never empty,
   delete or redo a slide of theirs they haven't agreed to.
@@ -147,6 +151,8 @@ them has cost runs errors that they explain.
      in a microsite, a way in and a way back on every page. **Every part of the game must have a visible entry
      point** (in the escape room the button to the final chest was missing: the player finished and did not know how
      to go on). Details in [LESSONS.md](references/LESSONS.md#navigation);
+   - the page transition and its orientation (horizontal, vertical or center, by how it is read) and the base colour
+     (GUIDE §1);
    - for games, the full solution (codes, answers);
    - the style: palette (hex), fonts Genially has, graphic resources (tape, torn paper, grid, frames…) and the style
      of the pictures.
@@ -268,13 +274,15 @@ them has cost runs errors that they explain.
      sequences, animated backgrounds, more than one looping animation, overlapping texts, texts off the canvas or
      under the badge, texts with low contrast against the shape or the slide behind them (WCAG: 4.5:1, 3:1 from
      24 px), texts and clickable items covered by an image, a shape or a widget, window content outside its
-     box, against its edge or under the close button, content slides with nothing to click, hover or play, more
-     than 80 words in view besides the title, audio players, a text that does not fit on its flip card's face,
-     and a button or a widget cut by the canvas edge. Lines that end in "(minor)" are worth a look and no more
+     box, against its edge or under the close button, more than 80 words in view besides the title, audio players,
+     a text that does not fit on its flip card's face, a button or a widget cut by the canvas edge, and, as
+     "genially:" lines, a base background that isn't the pages' colour and more than one page transition. Lines that end in "(minor)" are worth a look and no more
      (small text, on flip cards too; a window whose content takes under 40 % of its box's height; a card face whose
      text takes under a third of it, off its middle; a native question too short for its answers and its message; a
      true / false left with "True" and "False"; figures split by a plain space; more than 80 words in view: right
-     on a genially read alone, too much on one that is shown or played); `errors` counts the rest.
+     on a genially read alone, too much on one that is shown or played; a content slide with nothing to click, hover
+     or play; a button that repeats the player's arrows; a window for a few words, which is a tooltip; a scroll
+     text under four lines; the editor's default page transition); `errors` counts the rest.
      A text over a photo is left to the screenshots. Fix and
      build again until its `errors` are gone. If something is left on purpose (a text that overlaps a title by design),
      say which and why in the report.

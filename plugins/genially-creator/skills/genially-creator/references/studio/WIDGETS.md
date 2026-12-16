@@ -10,7 +10,7 @@ A component keeps the proportions of its default content, and what doesn't fit i
 - galleries: carousels, mosaics, comparisons, slidingCarousel (Infinite gallery), roundCarousel (3D Round Carousel), mask (Image Mask Tool), unpixelator (Image Depixelator), prototype (Prototype), imageTrail (Hidden Image Explosion & Custom Cursor)
 - activities: findThePair, puzzle (Image Jigsaw Puzzle Widget), wordSearch (Word Search Puzzle), wordSorter (Word classifier), mathOperations (Math Challenge Widget), hangmanGame (Hangman Game Widget), letterBoard (Hangman Game), wordle (Customizable wordle), wordWheel (Customizable Alphabet Game), revealAnswers (Flashcards), matchConcepts (Match concepts), arrangeInOrder (Arrange in order), spotTheDifference (Spot the Differences with Timer), simonSays (Simon Says Game Widget), secretCode (Access Code Input), swipeAndScore (Swipe and hit), locateInImage (Locate in image)
 - timeAndNavigation: timer, stopwatch, countdownToDate (no config), navigationMenu, progressBar, index (Smart Index)
-- tools: calculator (Advanced Calculator), qrGenerator (QR Code Generator), scoreboard (Score Counter Widget), calendar (Interactive Monthly Calendar), rating (Rating), noteWall (Interactive Sticky Notes Board), postIt (Interactive Sticky Note)
+- tools: calculator (Advanced Calculator), qrGenerator (QR Code Generator), scoreboard (Score Counter Widget), calendar (Interactive Monthly Calendar), rating (Rating scale), noteWall (Interactive Sticky Notes Board), postIt (Interactive Sticky Note)
 - textsWithEffect: roller (Pro Text Animations), circularShape (Custom Shaped Text), wavyShape (Custom Shaped Text), wordCloud (Interactive Word Cloud), dialog (Speech Bubble Generator)
 - games: dice (no config), coin (no config), randomize (no config), wheel (Spin wheel), magicBall (Magic 8-Ball Widget), pinata (Interactive Piñata), scratchAndWin (Scratch and Win), bingo (Interactive Bingo)
 - chartsAndData: guidePyramid (Hierarchical Pyramid), fluidPercentage (Fluid percentage), bubbleMap (Animated Blob Chart), radarChart (Dynamic Orbital Mind Map), hamburgerChart (Interactive Sandwich Diagram), mindmap (Mind map)
@@ -1231,35 +1231,34 @@ Variants (options.variant): 0 Minimal Light Progress Bar, 1 Minimal Dark Progres
 
 ## rating
 
-### Rating (@saruman/rating)
+### Rating scale (@designteam/ratingScale)
 
-- questionText: textInput (Question); default "How was your experience?"
-- subtitleText: textArea (Description); default "Ex: Your answers help us improve"
-- iconMode: 'stars' | 'thumbsUp' | 'faceEmojis' | 'customImage' (Styles); default "stars"
-- customIconImage: image; optional, only when iconMode == "customImage"
-- ratingScale: '3' | '5' | '10' (Rating scale); default "5"
-- titleFontFamily: fontFamily; default "Inter"
-- titleFontSize: numberInput (Font size (px)); default 16, min 0, max 100
-- titleColor: colorInput (Text color); default "#121212"
-- titleFontWeight: '400' | '700' (Text weight); default "700"
-- subtitleFontFamily: fontFamily; default "Inter"
-- subtitleFontSize: numberInput (Font size (px)); default 16, min 0, max 100
-- subtitleColor: colorInput (Text color); default "#555555"
-- subtitleFontWeight: '400' | '700' (Text weight); default "400"
-- starSize: numberInput (Size (px)); default 48, min 0, max 124
-- filledColor: colorInput (Color on selection); default "#FBBF24"
-- emptyColor: colorInput (Color); default "#767676"
-- hoverColor: colorInput (Hover color); default "#FBBF24"
-- starSpacing: numberInput (Space between icons (px)); default 12, min 0, max 64
-- containerBgColor: colorInput (Background color); default "#FFFFFF"
-- containerBorderRadius: numberInput (Corner radius (px)); default 16, min 0, max 64
-- borderThickness: numberInput (Border width (px)); default 1, min 0, max 48
-- borderStyle: 'solid' | 'dashed' | 'dotted' (Border style); default "solid"
-- borderColor: colorInput (Border Color); default "#E5E7EB"
-- alignment: 'flex-start' | 'center' | 'flex-end' (Layout); default "center"
-- showShadow: switch (Enable shadow); default true
-- shadowColor: colorInput (Shadow color); default "#00000020", only when showShadow == true
-- shadowBlur: numberInput (Shadow blur); default 20, min 0, max 64, only when showShadow == true
+- questionText: textInput (Question); default "How was your experience?", up to 120 characters
+- description: textArea (Description); default "Choose the option that best describes it.", up to 240 characters
+- showEndLabels: switch (Show labels at both ends); default true
+- startLabel: textInput (Start label); default "Not satisfied at all", up to 40 characters, only when showEndLabels == true
+- endLabel: textInput (End label); default "Very satisfied", up to 40 characters, only when showEndLabels == true
+- options: list (Options); min 2, max 10
+- options[].optionLabel: textInput (Option name); default "", up to 40 characters
+- options[].feedbackMessage: textArea (Feedback message); default "", up to 200 characters, only when showFeedback == true
+- options[].optionImage: image (Image); only when scaleType == "icons"
+- showFeedback: switch (Show feedback message); default true
+- afterSelection: 'allow_change' | 'lock' (After choosing); default "allow_change"
+- scaleType: 'faces' | 'stars' | 'numbers' | 'bars' | 'icons' (Type); default "faces"
+- faceStyle: 'filled' | 'outline' (Face style); default "filled", only when scaleType == "faces"
+- numberStart: 'zero' | 'one' (Start counting at); default "one", only when scaleType == "numbers"
+- fontFamily: fontFamily (Font); default "Inter"
+- layout: 'horizontal' | 'vertical' (Layout); default "horizontal"
+- activeColor: colorInput (Active colour); default "#5B5BF7", only when scaleType != "stars" && scaleType != "bars"
+- starColor: colorInput (Active star colour); default "#FFB020", only when scaleType == "stars"
+- barStartColor: colorInput (Bar gradient start); default "#FF6B6B", only when scaleType == "bars"
+- barEndColor: colorInput (Bar gradient end); default "#2BC48A", only when scaleType == "bars"
+- inactiveColor: colorInput (Inactive colour); default "#C9CCD6"
+- textColor: colorInput (Main text colour); default "#1F2333"
+- secondaryTextColor: colorInput (Secondary text colour); default "#5A6072"
+- backgroundMode: 'none' | 'color' (Background); default "none"
+- backgroundColor: colorInput (Background colour); default "#FFFFFF", only when backgroundMode == "color"
+- cornerRadius: numberInput (Rounded corners); default 16, min 0, only when backgroundMode == "color"
 
 ## noteWall
 

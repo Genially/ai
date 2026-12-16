@@ -137,10 +137,29 @@ it.
   a title room for two lines, or place what follows from its real height (`geniallyAPI.measureText(id).height`),
   never from the height its rect was given.
 - A text over a photo goes on a card (a rounded rectangle at 90-95 % opacity).
+- A long text that belongs on the page, read next to the rest (a transcript, a source, terms, a glossary), scrolls in
+  its box (`L.T(…, { scroll: true })`) on a visible card, at least four lines tall. One per page at most, never in a
+  window or on a flip card. A text that is an extra to open on demand is a window instead.
+
+**The whole genially**
+
+- `gsBaseBackground(colour)` once, with the colour of the pages' background: the base fills the screen around the
+  canvas, and left white it shows as bands beside coloured pages. Pages of several colours: the one most pages have.
+  Pages that are pictures: the palette's colour that frames them (often the darkest). A white genially keeps white.
+- `gsTransition(effect, { orientation })` once, after the slides exist: one transition for every page, its
+  orientation the way the genially is read. Horizontal (`slide`, `fade-in`, `reveal`) for one that goes forward like
+  a book or a timeline (a presentation, a lesson, a story, a course); vertical (`slide`, `fade-in`, `reveal`, `push`)
+  for one read downwards like a document (a dossier, a report, a microsite that reads as a web page, a mobile genially);
+  center (`fade-in`, `zoom-in`, `focus`) for one with no line to follow (a map, an index, an escape room, a video).
+  Never one per page, and never the editor's default left as it is.
 
 **Buttons and navigation**
 
 - Every button is a native button (`gsButton`), never a shape with a text on top.
+- Place each interaction as a designer would, not by rule: on the item itself when the item invites the touch and
+  what it shows is its own (a picture that opens its detail, a card that turns, an icon with its tooltip); a button
+  when it is an action the item doesn't suggest or that must be seen (start, check, go to another section, the sound,
+  "how to play"). One main button per page at most, the rest quieter. `GUIDE.md` §4 has the criterion.
 - Navigation buttons follow the mode (`gsNavigation`): in `standard` the player's arrows go forward and back, so no
   "next" button on every slide, only the jumps the order doesn't give (map → station → map); in `microsite` there are
   no arrows, so every page needs its way in and its way back; a `course` goes through its menu (`free` or

@@ -69,10 +69,44 @@ every time. Now they go in as each slide is drawn, and `gsReview()` checks them.
   `getSlideItems`): each item's `animation` is `{ effectIn, effectOut, effectContinuous, durationIn, delayIn, … }`,
   or `null` for items that can't be animated.
 
+## The base background and page transitions
+
+Every genially came out with a white base background (the editor's "infinite background", what fills the screen
+around the canvas) and the editor's default page transition (overlay) on every page: on a wide screen, white bands
+beside dark pages, and a transition nobody chose (seen by the person, 16 Dec 2026).
+
+- **Base = the pages' colour.** `gsBaseBackground(colour)` once in the deck, with the pages' background colour: the
+  canvas then melts into the screen. Pages of several colours: the one most pages have. Pages that are pictures: the
+  palette colour that frames them, usually the darkest. A white genially keeps white. After a full run, gsDeck gives a
+  base that is empty or white the pages' colour (`base #…` in the log), and gsReview flags a base that doesn't match.
+- **One page transition, along the way it is read.** `gsTransition(effect, { orientation })` once, after the slides
+  exist. Horizontal when it goes forward like a book (presentation, lesson, story, course); vertical when it reads
+  downwards like a document (dossier, report, a microsite like a web page, mobile); center when there is no line
+  (a map, an index, an escape room of stations, video). `slide` or `fade-in` for calm, `reveal` for a story,
+  `zoom-in` for a game. gsReview flags more than one, and notes the editor's default left as it is.
+- A new genially's pages all carry the editor's overlay (horizontal); `getSlide(id).transition` reads each page's.
+
+## Long texts
+
+- **On the page or in a window.** A long text that is the page's content and is read next to the rest (a
+  transcript, a source, the terms, a glossary, the letter of a document) scrolls in its box:
+  `L.T(s, rect, text, { scroll: true })`, the editor's scroll block, as tall as the rect. One that is an extra, opened
+  on demand, is a window. Never a smaller font to make it fit.
+- It needs a visible box (a card with a border or a shadow) so it reads as something that scrolls, and at least four
+  lines of height. One per page at most; never inside a window or on a flip card (they have their own box).
+- Its words don't count as words in view in gsReview. The pictures of the cloud browser and the preview show only
+  its first lines: scroll it in the preview to check the end.
+
 ## Navigation
 
 Buttons depend on the navigation mode (`gsNavigation`, `gsCourse`). The player already gives a way forward in most of
 them: a button that repeats it is clutter.
+
+The geniallys came out with too many buttons: a "next" beside the arrows, a button to open a window of two lines, a
+"+" for each of eight points, a music button on every page (seen by the person, 16 Dec 2026). The fix is judgement,
+not a limit: GUIDE §4 says when the interaction goes on the item and when it is a button. gsReview notes (minor) a
+button to the next or previous page in standard and video modes (not the cover's "Start") and a window of under 25
+words, which is a tooltip.
 
 | Mode | What the player gives | Buttons the deck adds |
 | --- | --- | --- |
