@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "genially-creator",
-  "version": "0.54.1",
-  "description": "Builds complete, interactive geniallys inside the Genially editor from a topic and a style: slides, AI Builder pieces, windows, AI images and videos, voiceovers and sound effects.",
+  "version": "0.55.0",
+  "description": "Builds complete, interactive geniallys inside the Genially editor from a topic and a style: slides, AI Builder pieces, windows, AI images and videos, voiceovers and sound effects. Also reads a genially's Activity and reports how participants did.",
   "author": {
     "name": "Genially",
     "url": "https://genially.com"
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Genially Studio",
         "shortDescription": "Create interactive geniallys",
-        "longDescription": "Plan a genially with you, generate its pictures, videos, sounds and AI Builder pieces with the Genially connector, and build every slide in the Genially editor, in Genially's cloud browser: it works the same in every app, with nothing to install or open. It uses your team's AI credits, and you approve the cost first.",
+        "longDescription": "Plan a genially with you, generate its pictures, videos, sounds and AI Builder pieces with the Genially connector, and build every slide in the Genially editor, in Genially's cloud browser: it works the same in every app, with nothing to install or open. It uses your team's AI credits, and you approve the cost first. It also reads how a genially went: who took part and finished, the hardest questions and what to reinforce.",
         "developerName": "Genially",
         "category": "Productivity",
         "capabilities": [
@@ -70,10 +70,10 @@
               "expected_behavior": "The assistant answers with the team's current AI credit balance and an estimate based on the per-asset rates (pictures, and the cost and 8-12 minute wait of each AI Builder piece). It does not create a genially, generate assets or spend credits."
             },
             {
-              "description": "Save the default team and space where new geniallys are created. Needs a Genially account that belongs to at least one team with a space.",
-              "prompt": "From now on, create my geniallys in my team's Marketing space by default.",
-              "tools_triggered": "client.settings.read, user_teams_get, team_spaces_get, client.settings.update",
-              "expected_behavior": "The assistant finds the user's team and its Marketing space (asking which one if there are several matches), saves them as the defaults and confirms. Later requests use that team and space without asking again."
+              "description": "Report how a genially's participants did, without changing anything or spending credits. Needs a Genially team whose plan includes Activity, with a published genially (a quiz or a survey) that has individual activity on and some participants.",
+              "prompt": "How did my class do with my 'Fractions quiz' genially over the last 30 days? Which question was hardest, and who needs help?",
+              "tools_triggered": "user_teams_get, search_content, genially_metrics_get",
+              "expected_behavior": "The assistant finds the genially (asking which one if several match), reads its Activity for that period and answers in plain words: the period, how many took part and how many finished, the questions most got wrong with the wrong answer most chose, a few participants who need help, a summary of any open answers, and two or three ideas of what to reinforce. It shows no ids or tool names, changes nothing and spends no AI credits."
             }
           ],
           "negative": [
@@ -93,7 +93,7 @@
         }
       },
       "publication": {
-        "release_notes": "Builds complete, interactive geniallys (presentations, lessons, escape rooms, games) in the Genially editor from a topic and a style, with AI pictures, videos, sound effects, voiceovers and AI Builder pieces. The user approves the cost in AI credits before anything is generated. New: it builds in Genially's cloud browser by default, the same in every app; and the ready-made components it places (timers, carousels, word games, the spin wheel) follow the editor's current Components panel, each with its variants by name."
+        "release_notes": "Builds complete, interactive geniallys (presentations, lessons, escape rooms, games) in the Genially editor from a topic and a style, with AI pictures, videos, sound effects, voiceovers and AI Builder pieces. The user approves the cost in AI credits before anything is generated. New: a second skill reads how a genially went from its Activity (who took part and finished, the hardest questions and the wrong answer most chose, who needs help, what the open answers say) and suggests what to reinforce, without changing anything or spending credits."
       }
     }
   }
